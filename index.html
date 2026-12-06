@@ -15,227 +15,311 @@
 <link rel="canonical" href="https://mono-to-watashi.app/">
 <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
 <style>
-:root{--g:#30b77b;--y:#FFD60A;--ink:#17231d;--sub:#56655c;--paper:#FAFAF8;--r:32px;--sky:#76B3F5;--orange:#FAB35C;
---sh:0 10px 28px rgba(30,90,60,.12),0 2px 6px rgba(30,90,60,.06)}
+:root{--g:#30b77b;--y:#FFD60A;--ink:#17231d;--sub:#4d5d54;--paper:#FAFAF8;--r:32px;--sky:#76B3F5;--or:#FAB35C;--pk:#F79FC7;
+--sh:0 14px 34px rgba(30,90,60,.16),0 3px 8px rgba(30,90,60,.08);--shl:0 30px 60px rgba(30,90,60,.22),0 6px 14px rgba(30,90,60,.10)}
 *{box-sizing:border-box;margin:0}
 body{font-family:ui-rounded,"Hiragino Maru Gothic ProN","Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.9;overflow-x:hidden;background:#EAF7EF;letter-spacing:.03em}
+img{display:block}
 .stage{position:relative;transform:translateZ(0);width:100%;max-width:420px;margin:0 auto;height:100svh;min-height:640px;overflow:hidden;background:#D1F5E0}
 .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior:contain}
 .scroll::-webkit-scrollbar{display:none}
-.hero{position:relative;height:100%;min-height:640px;background:linear-gradient(160deg,#D1F5E0 0%,#A8E8C7 55%,#85D9B3 100%)}
-.top{position:relative;z-index:3;padding:max(18px,env(safe-area-inset-top)) 24px 0}
+.px{transform:translate3d(0,var(--py,0px),0) rotate(var(--r,0deg));will-change:transform}
+.fl{animation:flt 5s ease-in-out infinite}.fl.b{animation-delay:-1.7s}.fl.c{animation-delay:-3.2s}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+/* 端末 */
+.dev{position:relative;width:var(--w,200px);aspect-ratio:1206/2150;padding:calc(var(--w,200px)*.035);border-radius:calc(var(--w,200px)*.17);background:#17231d;box-shadow:var(--shl)}
+.dev .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w,200px)*.14);overflow:hidden;background:#fff}
+.dev .scr>img,.dev .scr>.mk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 最初の画面 */
+.hero{position:relative;height:100%;min-height:700px;background:linear-gradient(165deg,#D1F5E0 0%,#A8E8C7 55%,#6FCFA3 100%);overflow:hidden}
+.top{position:relative;z-index:6;padding:max(18px,env(safe-area-inset-top)) 24px 0}
 .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.1em;line-height:1.6}
 .brand img{width:26px;height:auto}
-h1{margin-top:28px;font-size:38px;line-height:1.55;font-weight:700;letter-spacing:.05em}
-.lead{margin-top:6px;font-size:15px;color:#2f4a3c;font-weight:500}
-.panel{position:absolute;z-index:2;left:0;right:0;top:268px;bottom:0;background:var(--paper);border-radius:var(--r) var(--r) 0 0}
-.shot{position:absolute;z-index:3;left:50%;top:306px;width:300px;margin-left:-150px;border-radius:38px 38px 0 0;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(0,0,0,.05);border-bottom:0;background:#fff}
-.shot img{display:block;width:100%;height:auto}
-.hint{position:absolute;z-index:3;left:0;right:0;top:272px;text-align:center;font-size:11px;color:var(--sub)}
+h1{margin-top:20px;font-size:46px;line-height:1.4;font-weight:700;letter-spacing:.04em}
+mark{background:linear-gradient(transparent 62%,var(--y) 62% 92%,transparent 92%);color:inherit;padding:0 .06em}
+.lead{margin-top:6px;font-size:15px;color:#27402f;font-weight:500}
+.bigc{position:absolute;border-radius:50%}
+.hero .bg1{width:340px;height:340px;background:#fff;opacity:.35;right:-120px;top:230px}
+.hero .bg2{width:210px;height:210px;background:var(--y);opacity:.9;left:-70px;bottom:60px}
+.hero .dA{position:absolute;z-index:4;right:14px;top:300px;--w:214px}
+.hero .dB{position:absolute;z-index:3;left:12px;top:350px;--w:170px;--r:-6deg}
+.hero .m{position:absolute;z-index:7;left:8px;bottom:84px;width:112px;filter:drop-shadow(0 12px 12px rgba(30,90,60,.25))}
+.ic{position:absolute;z-index:6;filter:drop-shadow(0 10px 12px rgba(30,90,60,.22))}
+.hero .i1{width:70px;right:8px;top:206px}.hero .i2{width:60px;left:150px;top:560px}.hero .i3{width:58px;right:8px;bottom:96px}
 /* 段 */
-.s{position:relative;z-index:5;margin-top:-32px;border-radius:var(--r) var(--r) 0 0;padding:52px 24px 56px}
-.s h2{font-size:25px;line-height:1.6;font-weight:700;letter-spacing:.05em;margin-top:14px}
-.s p.t{margin-top:8px;font-size:15px;line-height:1.95;color:#34463c}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;padding:2px 14px;border-radius:999px;background:#fff;line-height:1.8}
-.f1{background:#E3F6EC}.f2{background:#E2EFFD}.f3{background:#FFF3D1}
-.steps{background:var(--paper)}.price{background:#DDF4E8}.faq{background:var(--paper)}.links{background:#E3F6EC;padding-bottom:130px}
-.art{margin-top:22px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--sh);background:#fff}
-/* 成分チェック */
-.a1{height:210px;background:#fff;padding:18px}
-.row{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:8px;border-radius:12px;padding:0 14px;font-weight:700;font-size:15px;position:relative}
-.row b{font-weight:500;font-size:12px;color:#fff;background:var(--g);border-radius:99px;padding:0 10px;line-height:1.7;color:var(--ink);background:#C9EEDB}
-.row i{position:absolute;inset:0;border-radius:12px;background:var(--y);opacity:0;z-index:0}
-.row span,.row b{position:relative;z-index:1}
-.lens{position:absolute;left:182px;top:8px;width:74px;height:74px;z-index:4}
-.note{position:absolute;right:16px;bottom:8px;font-size:11px;color:var(--sub)}
-/* 記事と動画 */
-.a2{height:210px;background:linear-gradient(160deg,#CFE6FC,#EAF3FE)}
-.vid{position:absolute;left:26px;top:28px;width:200px;height:116px;border-radius:18px;background:linear-gradient(150deg,#76B3F5,#4C93E6);box-shadow:var(--sh)}
-.vid:after{content:"";position:absolute;left:84px;top:36px;border-left:30px solid #fff;border-top:22px solid transparent;border-bottom:22px solid transparent}
-.vid u{position:absolute;left:14px;right:14px;bottom:10px;height:5px;border-radius:9px;background:rgba(255,255,255,.4)}
-.vid u:after{content:"";position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:9px;background:#fff}
-.sum{position:absolute;right:22px;top:62px;width:176px;border-radius:18px;background:#fff;padding:14px 16px;box-shadow:var(--sh);font-size:12px;line-height:2;font-weight:700}
-.sum div:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);margin-right:8px}
-.sum small{display:block;font-size:11px;color:var(--sub);font-weight:500}
-/* 買い物メモ（街） */
-.town{height:210px;background:linear-gradient(180deg,#CFE8FB 0%,#EAF6EE 68%)}
+.s{position:relative;z-index:5;padding:60px 24px 70px}
+.slab{font-size:56px;line-height:1.25;font-weight:700;letter-spacing:.03em}
+.no{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;padding:1px 14px;border-radius:999px;background:#fff;line-height:1.9;margin-bottom:6px}
+.s h2{font-size:24px;line-height:1.6;font-weight:700;letter-spacing:.04em;margin-top:6px}
+.s p.t{margin-top:8px;font-size:15px;line-height:1.95;max-width:21em}
+.f1{background:var(--g);margin-top:-36px;border-radius:50% 50% 0 0/36px 36px 0 0;padding-bottom:150px}
+.f2{background:#CFE4FB;margin-top:-52px;clip-path:polygon(0 52px,100% 0,100% 100%,0 100%);padding:100px 0 70px;z-index:4}
+.f2>*:not(.sw):not(.mq){margin-left:24px;margin-right:24px}
+.f3{background:var(--y);margin-top:-40px;border-radius:50% 50% 0 0/40px 40px 0 0;padding:70px 0 160px;z-index:6}
+.f3>.in{padding:0 24px}
+.steps{background:var(--paper);margin-top:-40px;border-radius:var(--r) var(--r) 0 0;padding:150px 0 70px;z-index:7}
+.steps>*:not(.sw){margin-left:24px;margin-right:24px}
+.price{background:var(--g);margin-top:-1px;clip-path:polygon(0 0,100% 40px,100% 100%,0 100%);padding-top:90px;z-index:5}
+.faq{background:var(--paper);padding-top:60px;margin-top:-1px;z-index:6}
+.links{background:#E3F6EC;border-radius:var(--r) var(--r) 0 0;margin-top:-32px;z-index:7;padding-bottom:130px}
+/* 1: デモ */
+.drow{display:flex;gap:10px;margin-top:22px;align-items:flex-start}
+.demo{position:relative;flex:1;height:226px;background:#fff;border-radius:26px;box-shadow:var(--sh);overflow:hidden;padding:16px}
+.paper{position:absolute;left:16px;right:16px;top:16px;height:150px;border-radius:14px;background:#F4F1E8;padding:14px;font-size:11px;line-height:1.8;color:#7b7566;overflow:hidden}
+.scan{position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(transparent,rgba(255,214,10,.75),transparent)}
+.vf{position:absolute;left:10px;top:10px;right:10px;height:170px;border:3px solid var(--g);border-radius:18px;border-style:solid;clip-path:polygon(0 0,28px 0,28px 3px,3px 3px,3px 28px,0 28px,0 0,calc(100% - 28px) 0,100% 0,100% 28px,calc(100% - 3px) 28px,calc(100% - 3px) 3px,calc(100% - 28px) 3px)}
+.res{position:absolute;left:14px;right:14px;top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:8px;border-radius:14px;padding:0 10px;font-weight:700;font-size:13px;white-space:nowrap;gap:6px;background:#EFFAF4}
+.row b{font-weight:600;font-size:12px;border-radius:99px;padding:0 10px;line-height:1.8;background:#C5DDF9}.row b.c2{background:#FFE6B8}
+.res .n{font-size:11px;color:var(--sub);text-align:right}
+.drow .dev{flex:none;--w:128px;margin-bottom:-120px;margin-top:-4px;position:relative;z-index:9;--r:5deg}
+/* 2 */
+.mq{display:flex;white-space:nowrap;overflow:hidden;margin:6px 0 0}
+.mq span{flex:none;font-size:68px;font-weight:700;line-height:1.3;color:rgba(255,255,255,.75);padding-right:30px}
+.sw{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px 30px;scrollbar-width:none}
+.sw::-webkit-scrollbar{display:none}
+.cd{flex:0 0 232px;scroll-snap-align:start;border-radius:26px;background:#fff;box-shadow:var(--sh);overflow:hidden;transition:transform .3s}
+.cd:hover{transform:translateY(-6px)}
+.cd .th{height:118px;position:relative}
+.cd .th:after{content:"";position:absolute;left:50%;top:50%;margin:-18px 0 0 -12px;border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;transform:translateX(-4px)}
+.cd .tx{padding:12px 16px 16px;font-weight:700;font-size:15px;line-height:1.7}
+.cd .tx small{display:block;font-weight:500;font-size:12px;color:var(--sub);line-height:1.8}
+.f2 .ic{right:22px;top:72px;width:78px}
+/* 3 */
+.town{position:relative;height:250px;margin-top:22px;background:linear-gradient(180deg,#B9DDF8 0%,#EAF6EE 70%);overflow:hidden}
 .town .ly{position:absolute;left:0;bottom:0;height:100%;width:100%}
-.far{bottom:46px;height:90px}.mid{bottom:42px;height:80px}
+.far{bottom:46px;height:120px}.mid{bottom:42px;height:96px}
+.sun{position:absolute;right:24px;top:20px;width:58px;height:58px;border-radius:50%;background:var(--y);box-shadow:0 0 0 12px rgba(255,214,10,.3)}
+.cl{position:absolute;height:26px;border-radius:99px;background:#fff;opacity:.9}
 .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:#E9E3D3}
 .road{position:absolute;left:0;right:0;bottom:0;height:14px;background:#C9D3CC}
-.store{position:absolute;left:150px;bottom:40px;width:150px;height:120px}
-.store .bd{position:absolute;inset:26px 0 0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 4px 10px rgba(0,0,0,.08)}
-.store .aw{position:absolute;left:-6px;right:-6px;top:20px;height:26px;background:var(--y);border-radius:8px;font-size:11px;font-weight:700;line-height:26px;text-align:center;letter-spacing:.08em}
-.store .cross{position:absolute;left:61px;top:-6px;width:28px;height:28px;border-radius:8px;background:var(--g)}
+.store{position:absolute;left:170px;bottom:40px;width:170px;height:130px}
+.store .bd{position:absolute;inset:30px 0 0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.store .aw{position:absolute;left:-6px;right:-6px;top:22px;height:28px;background:var(--g);border-radius:8px;font-size:12px;font-weight:700;line-height:28px;text-align:center;letter-spacing:.08em;color:#fff;color:var(--ink);background:var(--y)}
+.store .cross{position:absolute;left:71px;top:-4px;width:28px;height:28px;border-radius:8px;background:var(--g)}
 .store .cross:before,.store .cross:after{content:"";position:absolute;background:#fff;border-radius:2px}
 .store .cross:before{left:12px;top:6px;width:4px;height:16px}.store .cross:after{left:6px;top:12px;width:16px;height:4px}
-.store .door{position:absolute;left:55px;bottom:0;width:40px;height:50px;background:#BFE9D3;border-radius:8px 8px 0 0}
-.walker{position:absolute;left:30px;bottom:30px;width:60px;height:70px}
-.walker .sh{position:absolute;left:8px;bottom:-4px;width:44px;height:8px;border-radius:50%;background:rgba(0,0,0,.16)}
-.walker img{position:absolute;left:8px;bottom:2px;width:44px;height:auto;transform-origin:50% 100%}
-.mark{position:absolute;left:44px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--y);font-weight:700;font-size:15px;line-height:24px;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.15)}
-.ntf{position:absolute;left:12px;right:12px;top:10px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:var(--sh);font-size:12px;line-height:1.5;font-weight:700}
+.store .win{position:absolute;left:14px;top:62px;width:50px;height:34px;background:#CDEBF7;border-radius:6px}
+.store .door{position:absolute;left:100px;bottom:0;width:42px;height:56px;background:#BFE9D3;border-radius:8px 8px 0 0}
+.walker{position:absolute;left:34px;bottom:30px;width:64px;height:76px}
+.walker .sh{position:absolute;left:8px;bottom:-4px;width:48px;height:8px;border-radius:50%;background:rgba(0,0,0,.16)}
+.walker img{position:absolute;left:6px;bottom:2px;width:50px;height:auto;transform-origin:50% 100%}
+.mark{position:absolute;left:46px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--y);font-weight:700;font-size:16px;line-height:26px;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.ntf{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:var(--sh);font-size:12px;line-height:1.5;font-weight:700}
 .ntf i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--g);position:relative}
 .ntf i:after{content:"";position:absolute;left:8px;top:9px;width:14px;height:10px;border-radius:2px 2px 4px 4px;background:#fff}
 .ntf small{display:block;font-weight:500;color:var(--sub);font-size:11px}
+.f3 .row2{display:flex;gap:16px;align-items:flex-start;padding:0 24px;margin-top:26px}
+.f3 .dev{flex:none;--w:176px;--r:-4deg;margin-bottom:-170px;z-index:9}
+.f3 ul{list-style:none;padding:0;margin-top:8px}.f3 li{font-weight:700;font-size:14px;line-height:1.8;margin-bottom:14px;padding-left:26px;position:relative}
+.f3 li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.f3 li:after{content:"";position:absolute;left:5px;top:10px;width:4px;height:7px;border:solid var(--y);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.f3 .ic{width:74px;right:14px;top:46px}
 /* 使い方 */
-.li{display:flex;gap:16px;align-items:flex-start;margin-top:22px}
-.num{flex:none;width:48px;height:48px;border-radius:16px;font-size:22px;font-weight:700;display:grid;place-items:center;box-shadow:var(--sh);line-height:1}
-.li h3{font-size:18px;line-height:1.6}.li p{font-size:14px;line-height:1.9;color:#34463c;margin-top:2px}
+.stp{flex:0 0 250px;scroll-snap-align:start;border-radius:30px;padding:22px 22px 20px;height:290px;position:relative;box-shadow:var(--sh);overflow:hidden}
+.stp .nm{font-size:84px;font-weight:700;line-height:1;opacity:.9}
+.stp h3{font-size:22px;margin-top:8px}.stp p{font-size:14px;line-height:1.9;margin-top:4px;max-width:12em}
+.stp img{position:absolute;right:12px;bottom:12px;width:92px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
 /* 料金 */
-.card{margin-top:20px;background:#fff;border-radius:26px;padding:24px 22px;box-shadow:var(--sh)}
-.card .free{font-size:13px;color:var(--sub);line-height:1.9}
-.yen{font-size:44px;font-weight:700;line-height:1.3;letter-spacing:.02em}.yen small{font-size:14px;font-weight:600;margin-left:6px}
-.trial{display:inline-block;margin-top:2px;background:var(--y);border-radius:999px;padding:1px 14px;font-size:13px;font-weight:700;line-height:1.9}
-.card ul{list-style:none;margin-top:16px;padding:0}.card li{position:relative;padding-left:28px;font-size:14px;line-height:1.9;margin-bottom:6px}
+.stats{display:flex;gap:10px;margin-top:22px}
+.stat{flex:1;background:#fff;border-radius:22px;padding:14px 6px;text-align:center;box-shadow:var(--sh);transition:transform .3s}.stat:hover{transform:translateY(-4px)}
+.stat b{display:block;font-size:34px;line-height:1.3}.stat b small{font-size:13px;margin-left:2px}.stat b .cnt{font-size:inherit;color:inherit;display:inline;line-height:inherit}.stat>span{font-size:11px;color:var(--sub);line-height:1.5;display:block}
+.card{margin-top:18px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--sh);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shl)}
+.card .hd{background:var(--y);padding:18px 22px}
+.card .hd .free{font-size:13px;font-weight:700}
+.yen{font-size:48px;font-weight:700;line-height:1.3}.yen small{font-size:14px;font-weight:600;margin-left:6px}
+.trial{display:inline-block;margin-top:2px;background:#fff;border-radius:999px;padding:1px 14px;font-size:13px;font-weight:700;line-height:1.9}
+.card .bd{padding:18px 22px 22px}
+.auto{font-size:12px;line-height:1.95;color:#41544a}
+.card ul{list-style:none;margin-top:14px;padding:0}.card li{position:relative;padding-left:28px;font-size:14px;line-height:1.9;margin-bottom:8px}
 .card li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--y)}
 .card li:after{content:"";position:absolute;left:5px;top:10px;width:4px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(40deg)}
-.fine{margin-top:16px;font-size:12px;line-height:1.95;color:#41544a}
-.fine a,.links a,.faq a{color:var(--ink);text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fine{margin-top:16px;font-size:12px;line-height:1.95;color:var(--ink)}
+.fine a,.links a{color:var(--ink);text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+.price .ic{width:84px;right:18px;top:96px}
 /* FAQ */
-details{margin-top:12px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:var(--sh)}
+details{margin-top:12px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:var(--sh);transition:transform .25s}details:hover{transform:translateY(-2px)}
 summary{font-weight:700;font-size:15px;line-height:1.7;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"＋";float:right;color:var(--ink)}details[open] summary:after{content:"－"}
-details p{margin-top:8px;font-size:13px;line-height:1.95;color:#34463c}
+summary:after{content:"＋";float:right}details[open] summary:after{content:"－"}
+details p{margin-top:8px;font-size:13px;line-height:1.95;color:#34463c;animation:dn .35s both}
+@keyframes dn{from{opacity:0;transform:translateY(-6px)}}
 .links .ln{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px}
 .links small{display:block;margin-top:14px;font-size:11px;color:var(--sub)}
+.links .m{width:90px;margin:0 auto 10px}
+.mk.ing .hb{height:24%;font-size:13px}.mk.ing .rw{margin:-8% 7% 0}.mk.ing .r{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:7px 8px;margin-bottom:7px;font-weight:700;box-shadow:var(--sh);font-size:10px;gap:4px;white-space:nowrap}.mk.ing .r b{font-size:9px;background:#C5DDF9;border-radius:99px;padding:0 7px}.mk.ing .r b.c2{background:#FFE6B8}.mk.ing p{font-size:9px;color:var(--sub);margin-top:6px;white-space:normal}
+.mk .tb{position:absolute;left:0;right:0;bottom:0;height:12%;background:#fff;box-shadow:0 -4px 12px rgba(30,90,60,.1)}
+.mk.art2 .ls div:nth-child(2){background:#E3F6EC}
+.mk .pr ul{list-style:none;padding:0;margin-top:8px;font-weight:700}.mk .pr li{margin-bottom:5px;padding-left:14px;position:relative;font-size:10px}.mk .pr li:before{content:"";position:absolute;left:0;top:4px;width:8px;height:8px;border-radius:50%;background:var(--y)}
+@media(min-width:1280px){.f1{padding-bottom:70px}.f3{padding-bottom:80px}.steps{padding-top:80px}}
 /* バー */
-.bar{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 24px rgba(30,90,60,.10);border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:14px;justify-content:center}
+.bar{position:absolute;z-index:20;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(30,90,60,.12);border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:14px;justify-content:center}
 .bar small{flex:0 0 auto;font-size:11px;line-height:1.55;color:var(--sub)}
-.btn{flex:1;min-width:0;max-width:340px;display:flex;flex-direction:column;align-items:center;background:var(--g);color:var(--ink);border-radius:999px;padding:8px 20px;font-weight:700;font-size:16px;line-height:1.45;text-decoration:none;box-shadow:0 6px 14px rgba(48,183,123,.35)}
+.btn{flex:1;min-width:0;max-width:340px;display:flex;flex-direction:column;align-items:center;background:var(--g);color:var(--ink);border-radius:999px;padding:8px 20px;font-weight:700;font-size:16px;line-height:1.45;text-decoration:none;box-shadow:0 6px 14px rgba(48,183,123,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(48,183,123,.45)}.btn:active{transform:scale(.97)}
 .btn em{font-style:normal;font-size:10px;font-weight:600;opacity:.75;letter-spacing:.06em}
 .side{display:none}
-/* v5 濃淡 */
-.f1{background:#30b77b}.f1 h2,.f1 p.t,.f3 h2,.f3 p.t,.price h2,.price p.t,.price .fine{color:var(--ink)}
-.f1 .art{background:#fff}.f1 .tag,.f3 .tag,.price .tag{background:#fff}
-.f2{background:#E2EFFD}.a2{background:linear-gradient(160deg,#76B3F5,#5AA0EE)}
-.f3{background:#FFD60A}.town{background:linear-gradient(180deg,#CFE8FB 0%,#EAF6EE 68%)}
-.price{background:#30b77b}.price .fine a{color:var(--ink)}
-.row{margin-right:84px}.row b.c2{background:#FFE6B8}
-.row b{background:#C5DDF9}
-.lens{left:auto;right:4px;top:8px}
-.auto{margin-top:12px;font-size:12px;line-height:1.95;color:#41544a}
-.card li{margin-bottom:8px}
-.note{left:18px;right:auto}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* モック画面 */
+.mk{background:var(--paper);font-size:11px;line-height:1.6}
+.mk .hb{height:34%;background:linear-gradient(160deg,#D1F5E0,#85D9B3);padding:12% 8% 0;font-weight:700;font-size:15px}
+.mk .vd{margin:-14% 8% 0;height:22%;border-radius:12px;background:linear-gradient(150deg,#76B3F5,#4C93E6);position:relative;box-shadow:var(--sh)}
+.mk .vd:after{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.mk .ls{margin:8% 8% 0;font-weight:700}.mk .ls div{margin-bottom:8px;padding:8px 10px;background:#fff;border-radius:10px;box-shadow:var(--sh)}
+.mk .pr{margin:-10% 8% 0;background:#fff;border-radius:14px;padding:12px;box-shadow:var(--sh);font-weight:700}
+.mk .pr b{display:block;font-size:26px;line-height:1.3}.mk .pr i{display:inline-block;font-style:normal;background:var(--y);border-radius:99px;padding:0 10px;font-size:10px}
 /* 動き */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
-@keyframes rise{from{transform:translateY(50px);opacity:0}}
 @media(prefers-reduced-motion:no-preference){
 h1,.lead{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.lead{animation-delay:.1s}
-.shot{animation:rise 1s .15s cubic-bezier(.2,.7,.2,1) both}
-.a1 i{animation:hl 6s infinite}.row:nth-child(2) i{animation-delay:1.6s}.row:nth-child(3) i{animation-delay:3.2s}
-.lens{animation:lens 6s infinite ease-in-out}
-.vid{animation:fl 5s infinite ease-in-out}.sum{animation:fl 5s -2.5s infinite ease-in-out}
+.hero .dA{animation:rise 1s .1s cubic-bezier(.2,.7,.2,1) both}.hero .dB{animation:rise 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.hero .m{animation:pop .8s .7s cubic-bezier(.3,1.5,.5,1) both}
+.mq .t1{animation:mq 16s linear infinite}
+.paper{animation:pp 7s infinite}.scan{animation:sn 7s infinite}.res .row{animation:rw 7s infinite}.res .row:nth-child(2){animation-delay:.25s}.res .row:nth-child(3){animation-delay:.5s}.res .n{animation:rw 7s .75s infinite}.vf{animation:vf 7s infinite}
 .town .far{animation:far 8s infinite ease-out}.town .mid{animation:mid 8s infinite ease-out}.town .store{animation:st 8s infinite ease-out}
 .town .walker{animation:wk 8s infinite linear}.town .walker img{animation:bob 8s infinite linear}
 .town .mark{animation:mk 8s infinite}.town .ntf{animation:nt 8s infinite}.town .scene{animation:sc 8s infinite}
-.paused *{animation-play-state:paused!important}
-@keyframes hl{0%,8%{opacity:0}14%,30%{opacity:.95}40%,100%{opacity:0}}
-@keyframes lens{0%{transform:translate(0,0)}18%,26%{transform:translate(0,0)}34%,44%{transform:translate(0,48px)}52%,62%{transform:translate(0,96px)}78%,100%{transform:translate(0,0)}}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.paused *,.paused{animation-play-state:paused!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes mq{to{transform:translateX(-100%)}}
+@keyframes pp{0%,40%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-16px) scale(.96)}}
+@keyframes sn{0%,6%{transform:translateY(0);opacity:0}10%{opacity:1}38%{transform:translateY(130px);opacity:1}42%,100%{opacity:0}}
+@keyframes vf{0%,44%{opacity:1}50%,100%{opacity:0}}
+@keyframes rw{0%,48%{opacity:0;transform:translateY(14px) scale(.96)}56%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
 @keyframes far{0%{transform:translateX(64px)}35%,100%{transform:none}}
 @keyframes mid{0%{transform:translateX(150px)}35%,100%{transform:none}}
-@keyframes st{0%{transform:translateX(330px)}35%,100%{transform:none}}
-@keyframes wk{0%,62%{transform:none}82%,100%{transform:translateX(120px)}}
+@keyframes st{0%{transform:translateX(360px)}35%,100%{transform:none}}
+@keyframes wk{0%,62%{transform:none}82%,100%{transform:translateX(112px)}}
 @keyframes mk{0%,35%{transform:scale(0);opacity:0}38%{transform:scale(1.2);opacity:1}41%,60%{transform:scale(1);opacity:1}64%,100%{transform:scale(0);opacity:0}}
 @keyframes nt{0%,37%{transform:translateY(-70px);opacity:0}43%,88%{transform:none;opacity:1}94%,100%{transform:translateY(-20px);opacity:0}}
 @keyframes sc{0%{opacity:0}3%,95%{opacity:1}100%{opacity:0}}
 @keyframes bob{0%{transform:translateY(0px) rotate(0deg)}2.5%{transform:translateY(-7px) rotate(3deg)}5.0%{transform:translateY(0px) rotate(0deg)}7.5%{transform:translateY(-7px) rotate(-3deg)}10.0%{transform:translateY(0px) rotate(0deg)}12.5%{transform:translateY(-7px) rotate(3deg)}15.0%{transform:translateY(0px) rotate(0deg)}17.5%{transform:translateY(-7px) rotate(-3deg)}20.0%{transform:translateY(0px) rotate(0deg)}22.5%{transform:translateY(-7px) rotate(3deg)}25.0%{transform:translateY(0px) rotate(0deg)}27.5%{transform:translateY(-7px) rotate(-3deg)}30.0%{transform:translateY(0px) rotate(0deg)}32.5%{transform:translateY(-7px) rotate(3deg)}35%{transform:translateY(0px) rotate(0deg)}36.0%{transform:translateY(0px) rotate(0deg)}38.0%{transform:translateY(-16px) rotate(3deg)}40%{transform:translateY(0px) rotate(0deg)}62.0%{transform:translateY(0px) rotate(0deg)}64.5%{transform:translateY(-7px) rotate(3deg)}67.0%{transform:translateY(0px) rotate(0deg)}69.5%{transform:translateY(-7px) rotate(-3deg)}72.0%{transform:translateY(0px) rotate(0deg)}74.5%{transform:translateY(-7px) rotate(3deg)}77.0%{transform:translateY(0px) rotate(0deg)}79.5%{transform:translateY(-7px) rotate(-3deg)}82%{transform:translateY(0px) rotate(0deg)}84.0%{transform:translateY(0px) rotate(0deg)}85.5%{transform:translateY(-13px) rotate(3deg)}87.0%{transform:translateY(0px) rotate(0deg)}88.5%{transform:translateY(-13px) rotate(-3deg)}90%{transform:translateY(0px) rotate(0deg)}100%{transform:none}}
-.town .walker{}
-@keyframes wkfade{}
 }
+@media(prefers-reduced-motion:reduce){.paper,.scan,.vf{display:none}.rv{opacity:1;transform:none}.mq{overflow:hidden}}
+/* PC */
 @media(min-width:960px){
 body{background:linear-gradient(180deg,#EAF7EF 0%,#F6F3E8 100%) fixed;height:100vh;overflow:hidden}
-.stage{margin-top:20px;height:calc(100svh - 20px);border-radius:var(--r) var(--r) 0 0;box-shadow:0 24px 60px rgba(30,90,60,.16),0 4px 12px rgba(30,90,60,.08)}
+.stage{max-width:500px;margin-top:20px;height:calc(100svh - 20px);border-radius:var(--r) var(--r) 0 0;box-shadow:0 30px 70px rgba(30,90,60,.2),0 4px 12px rgba(30,90,60,.08)}
 .bar{border-radius:0}
+}
+@media(min-width:1280px){
 .side{display:block;position:fixed;z-index:1}
-.nav{left:calc(50% - 210px - 230px);top:56px;font-size:14px;line-height:1}
-.nav b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:26px;letter-spacing:.1em}
-.nav b img{width:28px}
-.nav a{display:block;color:var(--ink);text-decoration:none;font-weight:600;padding:12px 0 12px 16px;opacity:.7;border-left:3px solid transparent;transition:.25s}
-.nav a.on{opacity:1;border-left-color:var(--g);padding-left:20px}
-.dl{left:calc(50% + 210px + 44px);bottom:70px;width:250px}
-.say{position:relative;display:inline-block;background:#fff;border-radius:20px;padding:10px 18px;font-weight:700;font-size:14px;letter-spacing:.1em;box-shadow:var(--sh);line-height:1.5}
-.say:after{content:"";position:absolute;left:34px;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:0 0 5px 0}
-.dl .mw{position:relative;width:120px;height:152px;margin:22px 0 0 8px}
-.dl .mw img{position:absolute;inset:0;width:120px;opacity:0;transition:opacity .35s}.dl .mw img.on{opacity:1}
-.dl p{margin-top:10px;font-size:13px;color:var(--sub);line-height:1.8}
+.lf{right:calc(50% + 250px + 56px);top:0;bottom:0;width:min(330px,calc(50% - 250px - 80px));display:flex;flex-direction:column;justify-content:center}
+.lf .bn{font-size:150px;line-height:1;font-weight:700;color:var(--g);letter-spacing:.02em;transition:opacity .3s}
+.lf .bl{font-size:26px;font-weight:700;margin-top:4px;transition:opacity .3s}
+.lf .bd{margin-top:8px;font-size:14px;color:var(--sub);line-height:1.9;min-height:3.8em}
+.lf nav{margin-top:26px}
+.lf nav a{display:block;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:9px 0 9px 16px;opacity:.55;border-left:3px solid transparent;transition:.25s}
+.lf nav a.on{opacity:1;border-left-color:var(--g);padding-left:22px}
+.lf .lb{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.1em;margin-bottom:30px}.lf .lb img{width:30px}
+.rt{left:calc(50% + 250px + 56px);top:0;bottom:0;width:300px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.rt .dev{--w:272px;transition:opacity .5s,transform .5s}.rt.nodev .dev{opacity:0;transform:translateY(30px)}
+.rt .dev .scr>*{opacity:0;transition:opacity .5s}.rt .dev .scr>.on{opacity:1}
+.rt .say{position:absolute;left:150px;top:14vh;background:#fff;border-radius:20px;padding:8px 16px;font-weight:700;font-size:13px;letter-spacing:.08em;box-shadow:var(--sh);line-height:1.5;z-index:3;transition:opacity .3s}
+.rt .mw{position:absolute;left:-40px;bottom:7vh;width:150px;height:190px;z-index:4;filter:drop-shadow(0 14px 14px rgba(30,90,60,.25))}
+.rt .mw img{position:absolute;inset:0;width:150px;opacity:0;transition:opacity .4s,transform .5s}.rt .mw img.on{opacity:1}
+.inpage{display:none!important}
 }
 </style></head><body>
-<nav class="side nav"><b><img src="images/v5/mono.webp" alt="">モノとわたし</b>
-<a href="#f1" data-k="f1">特徴</a><a href="#steps" data-k="steps">使い方</a><a href="#price" data-k="price">料金</a><a href="#faq" data-k="faq">よくある質問</a><a href="https://mono-to-watashi.app/contact.html" target="_blank" rel="noopener">お問い合わせ</a></nav>
-<aside class="side dl"><span class="say" id="say">もうすぐ公開</span>
-<div class="mw"><img class="on" data-m="happy" src="images/v5/mono.webp" alt=""><img data-m="thinking" src="images/v5/mono-thinking.webp" alt=""><img data-m="excited" src="images/v5/mono-excited.webp" alt=""><img data-m="love" src="images/v5/mono-love.webp" alt=""></div>
-<p>公開準備中です。<br>もう少しだけ、お待ちください。</p></aside>
+<aside class="side lf"><div class="lb"><img src="images/v6/mono.webp" alt="">モノとわたし</div>
+<div class="bn" id="bn">00</div><div class="bl" id="bl">はじめに</div><p class="bd" id="bd">撮るだけで、成分がひと目で。</p>
+<nav id="toc"><a href="#f1" data-k="f1">特徴</a><a href="#steps" data-k="steps">使い方</a><a href="#price" data-k="price">料金</a><a href="#faq" data-k="faq">よくある質問</a><a href="https://mono-to-watashi.app/contact.html" target="_blank" rel="noopener">お問い合わせ</a></nav></aside>
+<aside class="side rt"><span class="say" id="say">もうすぐ公開</span>
+<div class="dev"><div class="scr"><img class="on" data-d="check" src="images/v6/check.jpg" alt=""><div class="mk ing" data-d="result"><div class="hb">成分チェック</div><div class="rw"><div class="r"><span>グリセリン</span><b>保湿</b></div><div class="r"><span>セラミドNP</span><b class="c2">バリア</b></div><div class="r"><span>ヒアルロン酸Na</span><b>保湿</b></div><p>成分の働きは、あくまで目安です</p></div></div>
+<div class="mk" data-d="article"><div class="hb">記事</div><div class="vd"></div><div class="ls"><div>道具をそろえる</div><div>手順は3つ</div><div>気をつけたい点</div><div>元の動画を見る</div></div><div class="tb"></div></div>
+<img data-d="shop" src="images/v6/shop.jpg" alt="">
+<div class="mk" data-d="premium"><div class="hb">プレミアム</div><div class="pr"><i>3日間無料</i><b>300円<small style="font-size:11px">／月（税込）</small></b><ul><li>成分表の比較</li><li>マイコスメ30件</li><li>買い物メモ200件</li></ul></div><div class="tb"></div></div></div></div>
+<div class="mw"><img class="on" data-m="happy" src="images/v6/mono.webp" alt=""><img data-m="thinking" src="images/v6/mono-thinking.webp" alt=""><img data-m="excited" src="images/v6/mono-excited.webp" alt=""><img data-m="love" src="images/v6/mono-love.webp" alt=""><img data-m="normal" src="images/v6/mono-normal.webp" alt=""></div></aside>
+
 <main class="stage"><div class="scroll" id="sc">
-<section class="hero" id="top" data-say="もうすぐ公開" data-m="happy">
-<div class="top"><div class="brand"><img src="images/v5/mono.webp" alt="">モノとわたし</div>
-<h1>成分表を、<br>撮るだけ。</h1>
+<section class="hero" id="top" data-no="00" data-label="はじめに" data-bd="撮るだけで、成分がひと目で。" data-d="none" data-say="もうすぐ公開" data-m="happy">
+<div class="bigc bg1"></div><div class="bigc bg2"></div>
+<div class="top"><div class="brand"><img src="images/v6/mono.webp" alt="">モノとわたし</div>
+<h1>成分表を、<br><mark>撮る</mark>だけ。</h1>
 <p class="lead">化粧品の成分が、ひと目でわかる。</p></div>
-<div class="panel"></div>
-<div class="shot"><img src="images/v5/app.jpg" alt="アプリの成分チェックの画面"></div>
+<div class="dev dB px" data-p=".05"><div class="scr"><img src="images/v6/shop.jpg" alt="アプリの買い物メモの画面"></div></div>
+<div class="dev dA px" data-p="-.04"><div class="scr"><img src="images/v6/check.jpg" alt="アプリの成分チェックの画面"></div></div>
+<img class="ic i1 px fl" data-p="-.12" src="images/v6/q-toolCosme.webp" alt=""><img class="ic i2 px fl b" data-p=".1" src="images/v6/q-consult.webp" alt=""><img class="ic i3 px fl c" data-p="-.08" src="images/v6/q-toolCompare.webp" alt="">
+<img class="m px" data-p=".06" src="images/v6/mono.webp" alt="">
 </section>
 
-<section class="s f1" id="f1" data-say="撮ってみよう" data-m="thinking">
-<span class="tag rv">特徴 1</span>
-<h2 class="rv">撮って、成分を分けて見る</h2>
-<p class="t rv">成分表を撮るか、名前を入力すると、成分をひとつずつ分けて表示します。成分ごとの働きは、あくまで目安です。</p>
-<div class="art a1 rv"><div class="row"><i></i><span>グリセリン</span><b>保湿</b></div><div class="row"><i></i><span>セラミドNP</span><b class="c2">バリア</b></div><div class="row"><i></i><span>ヒアルロン酸Na</span><b>保湿</b></div>
-<svg class="lens" viewBox="0 0 74 74" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="rgba(255,255,255,.35)" stroke="#17231d" stroke-width="6"/><path d="M46 46 L66 66" stroke="#17231d" stroke-width="9" stroke-linecap="round"/></svg><span class="note">成分の働きは、あくまで目安です</span></div>
+<section class="s f1" id="f1" data-no="01" data-label="成分チェック" data-bd="撮るか、名前を入力。成分の働きは、あくまで目安です。" data-d="result" data-say="撮ってみよう" data-m="thinking">
+<span class="no rv">01 成分チェック</span>
+<div class="slab rv">撮るだけ</div>
+<h2 class="rv">成分が、<mark>ひとつずつ</mark>分かれる</h2>
+<p class="t rv">撮るか、名前を入力。成分の働きは、あくまで目安です。</p>
+<div class="drow"><div class="demo art rv"><div class="paper">水、グリセリン、BG、セラミドNP、ヒアルロン酸Na、フェノキシエタノール、…<i class="scan"></i></div><div class="vf"></div>
+<div class="res"><div class="row"><span>グリセリン</span><b>保湿</b></div><div class="row"><span>セラミドNP</span><b class="c2">バリア</b></div><div class="row"><span>ヒアルロン酸Na</span><b>保湿</b></div><div class="n">働きは、あくまで目安です</div></div></div>
+<div class="dev inpage px" data-p="-.05"><div class="scr"><div class="mk ing"><div class="hb">成分チェック</div><div class="rw"><div class="r"><span>グリセリン</span><b>保湿</b></div><div class="r"><span>セラミドNP</span><b class="c2">バリア</b></div><div class="r"><span>ヒアルロン酸Na</span><b>保湿</b></div><p>成分の働きは、あくまで目安です</p></div></div></div></div></div>
 </section>
 
-<section class="s f2" id="f2" data-say="毎日、更新だよ" data-m="excited">
-<span class="tag rv">特徴 2</span>
-<h2 class="rv">元の動画と、要点を一緒に</h2>
-<p class="t rv">暮らしの動画を、記事の要点にまとめました。元の動画も一緒に見られます。毎日、増えていきます。</p>
-<div class="art a2 rv"><div class="vid"><u></u></div><div class="sum"><small>要点のまとめ</small><div>道具をそろえる</div><div>手順は3つ</div><div>気をつけたい点</div></div></div>
+<section class="s f2" id="f2" data-no="02" data-label="記事と動画" data-bd="元の動画と要点のまとめを、一緒に。" data-d="article" data-say="ほぼ毎日、ふえるよ" data-m="excited">
+<span class="no rv">02 記事と動画</span>
+<div class="mq" aria-hidden="true"><span class="t1">ほぼ毎日ふえる ・ ほぼ毎日ふえる ・ </span><span class="t1">ほぼ毎日ふえる ・ ほぼ毎日ふえる ・ </span></div>
+<h2 class="rv">元の動画と、<mark>要点</mark>を一緒に</h2>
+<p class="t rv">暮らしの動画を、記事の要点にまとめました。記事は、ほぼ毎日ふえます。</p>
+<img class="ic px fl" data-p="-.08" src="images/v6/q-channels.webp" alt="">
+<div class="sw art" style="margin-left:0;margin-right:0">
+<div class="cd"><div class="th" style="background:linear-gradient(150deg,#76B3F5,#4C93E6)"></div><div class="tx">道具のそろえ方<small>元の動画と要点</small></div></div>
+<div class="cd"><div class="th" style="background:linear-gradient(150deg,#7ED8AE,#30b77b)"></div><div class="tx">手順は3つ<small>要点のまとめ</small></div></div>
+<div class="cd"><div class="th" style="background:linear-gradient(150deg,#FCC98A,#FAB35C)"></div><div class="tx">気をつけたい点<small>元の動画へ</small></div></div>
+<div class="cd"><div class="th" style="background:linear-gradient(150deg,#F9B6D4,#F79FC7)"></div><div class="tx">あとで読む<small>保存しておける</small></div></div></div>
 </section>
 
-<section class="s f3" id="f3" data-say="近くに来たら、お知らせ" data-m="love">
-<span class="tag rv">特徴 3</span>
-<h2 class="rv">近くに来たら、お知らせ</h2>
-<p class="t rv">記事の道具は、ワンタップで買い物メモへ。お店を登録しておくと、近くに来たときにお知らせします（任意）。</p>
-<div class="art town rv"><div class="scene">
-<svg class="ly far" viewBox="0 0 520 90" preserveAspectRatio="none" aria-hidden="true"><g fill="#C5E6D6"><rect x="10" y="30" width="60" height="60" rx="8"/><rect x="90" y="10" width="50" height="80" rx="8" fill="#CFE0F5"/><rect x="160" y="40" width="70" height="50" rx="8"/><rect x="250" y="20" width="56" height="70" rx="8" fill="#CFE0F5"/><rect x="330" y="36" width="64" height="54" rx="8"/><rect x="415" y="12" width="52" height="78" rx="8" fill="#CFE0F5"/></g></svg>
-<svg class="ly mid" viewBox="0 0 520 80" preserveAspectRatio="none" aria-hidden="true"><g fill="#B3DCC8"><rect x="0" y="34" width="80" height="46" rx="8"/><rect x="110" y="14" width="66" height="66" rx="8" fill="#FFE29A"/><rect x="210" y="40" width="70" height="40" rx="8"/><rect x="320" y="20" width="70" height="60" rx="8" fill="#FBD0A2"/><rect x="430" y="38" width="80" height="42" rx="8"/></g></svg>
+<section class="s f3" id="f3" data-no="03" data-label="買い物メモ" data-bd="お店の近くで、買い忘れをお知らせ（任意）。" data-d="shop" data-say="近くに来たら、お知らせ" data-m="love">
+<div class="in"><span class="no rv">03 買い物メモ</span>
+<div class="slab rv">ワンタップ</div>
+<h2 class="rv">近くに来たら、<mark style="background:linear-gradient(transparent 62%,#fff 62% 92%,transparent 92%)">お知らせ</mark></h2>
+<p class="t rv">記事の道具は、ワンタップで買い物メモへ。お店を登録しておくと、近くに来たときにお知らせします（任意）。</p></div>
+<img class="ic px fl b" data-p="-.1" src="images/v6/q-myCosmetics.webp" alt="">
+<div class="town art"><div class="scene">
+<div class="sun"></div><div class="cl" style="width:70px;left:30px;top:44px"></div><div class="cl" style="width:50px;left:150px;top:78px"></div>
+<svg class="ly far" viewBox="0 0 520 120" preserveAspectRatio="none" aria-hidden="true"><g fill="#C5E6D6"><rect x="10" y="40" width="60" height="80" rx="8"/><rect x="90" y="10" width="50" height="110" rx="8" fill="#CFE0F5"/><rect x="160" y="50" width="70" height="70" rx="8"/><rect x="250" y="24" width="56" height="96" rx="8" fill="#CFE0F5"/><rect x="330" y="46" width="64" height="74" rx="8"/><rect x="415" y="14" width="52" height="106" rx="8" fill="#CFE0F5"/></g></svg>
+<svg class="ly mid" viewBox="0 0 520 96" preserveAspectRatio="none" aria-hidden="true"><g fill="#B3DCC8"><rect x="0" y="40" width="80" height="56" rx="8"/><rect x="110" y="16" width="66" height="80" rx="8" fill="#FFE29A"/><rect x="210" y="46" width="70" height="50" rx="8"/><rect x="320" y="22" width="70" height="74" rx="8" fill="#FBD0A2"/><rect x="430" y="44" width="80" height="52" rx="8"/></g></svg>
 <div class="ground"></div><div class="road"></div>
-<div class="store"><div class="bd"></div><div class="aw">ドラッグストア</div><div class="cross"></div><div class="door"></div></div>
-<div class="walker"><div class="sh"></div><img src="images/v5/mono.webp" alt=""><div class="mark">!</div></div>
-<div class="ntf"><i></i><div>ドラッグストアに近づきました<small>買い物メモに3件のアイテムがあります</small></div></div>
-</div></div>
+<div class="store"><div class="bd"></div><div class="aw">ドラッグストア</div><div class="cross"></div><div class="win"></div><div class="door"></div></div>
+<div class="walker"><div class="sh"></div><img src="images/v6/mono.webp" alt=""><div class="mark">!</div></div>
+<div class="ntf"><i></i><div>ドラッグストアに近づきました<small>買い物メモに3件のアイテムがあります</small></div></div></div></div>
+<div class="row2"><div class="dev inpage px" data-p="-.05"><div class="scr"><img src="images/v6/shop.jpg" alt="アプリの買い物メモの画面"></div></div>
+<ul class="rv"><li>記事の道具を、ワンタップで追加</li><li>お店を登録すると、近くでお知らせ</li><li>無料で15件までメモできます</li></ul></div>
 </section>
 
-<section class="s steps" id="steps" data-say="3ステップだよ" data-m="normal">
-<span class="tag rv" style="background:#E3F6EC">使い方</span>
-<h2 class="rv">撮って、見て、たしかめる</h2>
-<div class="li rv"><div class="num" style="background:#BFEBD3">1</div><div><h3>撮る</h3><p>成分表を、カメラで撮ります。名前を入力してもOKです。</p></div></div>
-<div class="li rv"><div class="num" style="background:#CFE4FB">2</div><div><h3>見る</h3><p>成分が分かれて並びます。成分ごとの働きを、目安として確かめられます。</p></div></div>
-<div class="li rv"><div class="num" style="background:#FFE28A">3</div><div><h3>保存して、くらべる</h3><p>使っているものはマイコスメに保存。成分表を並べて見くらべることもできます（プレミアム）。</p></div></div>
+<section class="s steps" id="steps" data-no="04" data-label="使い方" data-bd="撮って、見て、くらべる。" data-d="check" data-say="3ステップだよ" data-m="normal">
+<span class="no rv" style="background:#E3F6EC">04 使い方</span>
+<h2 class="rv" style="font-size:30px">撮って、見て、<mark>くらべる</mark></h2>
+<div class="sw art" style="margin-left:0;margin-right:0">
+<div class="stp" style="background:#BFEBD3"><div class="nm">1</div><h3>撮る</h3><p>成分表をカメラで。名前の入力もOK。</p><img src="images/v6/q-toolCosme.webp" alt=""></div>
+<div class="stp" style="background:#CFE4FB"><div class="nm">2</div><h3>見る</h3><p>成分が分かれて並びます。働きは目安です。</p><img src="images/v6/q-toolSkin.webp" alt=""></div>
+<div class="stp" style="background:#FFE28A"><div class="nm">3</div><h3>保存して、くらべる</h3><p>マイコスメに保存。見くらべはプレミアム。</p><img src="images/v6/q-toolCompare.webp" alt=""></div></div>
 </section>
 
-<section class="s price" id="price" data-say="まずは3日間、無料" data-m="happy">
-<span class="tag rv">料金</span>
-<h2 class="rv">基本は、無料です</h2>
-<p class="t rv">記事・保存・買い物メモなどは、無料で使えます。もっと使いたい方に、プレミアムがあります。</p>
-<div class="card rv"><div class="free">プレミアム</div><div class="yen">300円<small>／月（税込）</small></div><span class="trial">初めての方は、3日間無料</span>
-<p class="auto">無料体験のあとは、月額300円（税込）が毎月自動で更新されます。解約は、現在の期間が終わる24時間前までに、iPhoneの「設定」＞（ご自身の名前）＞「サブスクリプション」から。</p><ul><li>成分表の比較</li><li>マイコスメを30件まで保存</li><li>買い物メモを200件まで、定期の買い物</li><li>投稿は1日5件まで（無料は1件）、コメントし放題（無料は1日1件）、画像つきの投稿</li></ul></div>
+<section class="s price" id="price" data-no="05" data-label="料金" data-bd="基本は、無料。もっと使いたい方に、プレミアム。" data-d="premium" data-say="まずは3日間、無料" data-m="happy">
+<span class="no rv">05 料金</span>
+<h2 class="rv" style="font-size:30px">基本は、<mark style="background:linear-gradient(transparent 62%,var(--y) 62% 92%,transparent 92%)">無料</mark>です</h2>
+<p class="t rv">記事・保存・買い物メモなどは、無料で使えます。</p>
+<img class="ic px fl" data-p="-.08" src="images/v6/q-weeklyReport.webp" alt="">
+<div class="stats rv"><div class="stat"><b><span class="cnt" data-to="3" aria-hidden="true">3</span><span class="sr">3日間</span><small>日間</small></b><span>無料体験</span></div><div class="stat"><b><span class="cnt" data-to="30" aria-hidden="true">30</span><span class="sr">30件</span><small>件</small></b><span>マイコスメ</span></div><div class="stat"><b><span class="cnt" data-to="200" aria-hidden="true">200</span><span class="sr">200件</span><small>件</small></b><span>買い物メモ</span></div></div>
+<p class="t rv" style="margin-top:10px;font-size:13px">無料は、マイコスメ3件・買い物メモ15件までです。</p>
+<div class="card rv"><div class="hd"><div class="free">プレミアム</div><div class="yen">300円<small>／月（税込）</small></div><span class="trial">初めての方は、3日間無料</span></div>
+<div class="bd"><p class="auto">無料体験のあとは、月額300円（税込）が毎月自動で更新されます。解約は、現在の期間が終わる24時間前までに、iPhoneの「設定」＞（ご自身の名前）＞「サブスクリプション」から。</p><ul><li>成分表の比較</li><li>マイコスメを30件まで保存</li><li>買い物メモを200件まで、定期の買い物</li><li>投稿は1日5件まで（無料は1件）、コメントし放題（無料は1日1件）、画像つきの投稿</li></ul></div></div>
 <p class="fine rv">ログインしなくても購入できます。ただし、買い物メモの拡大・コレクション・週間レポート・おうちのカスタム・王冠バッジ・ボーナスポイント2倍・投稿とコメントの特典は、無料のログインで使えます。<br>無料体験は、終わる24時間前までに解約しないと、自動で月額プランに移ります。<br><a href="https://mono-to-watashi.app/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>
 </section>
 
-<section class="s faq" id="faq" data-say="気になることは？" data-m="thinking">
-<span class="tag rv" style="background:#E3F6EC">よくある質問</span>
-<h2 class="rv">気になることは、こちらへ</h2>
+<section class="s faq" id="faq" data-no="06" data-label="よくある質問" data-bd="気になることは、こちらへ。" data-d="check" data-say="気になることは？" data-m="thinking">
+<span class="no rv" style="background:#E3F6EC">06 よくある質問</span>
+<h2 class="rv" style="font-size:30px">気になることは、<br><mark>こちら</mark>へ</h2>
 <details class="rv"><summary>どの端末で使えますか？</summary><p>iPhone（iOS 17以降）で使えます。iPadには対応していません。</p></details>
 <details class="rv"><summary>広告はありますか？</summary><p>買い物メモの商品検索リンクには、アフィリエイト（広告）を含むものがあります。リンクの近くに、その旨を表示しています。</p></details>
 <details class="rv"><summary>アカウントを削除したいです</summary><p>アプリの「マイページ」＞「プロフィール編集」から、ご自身で削除できます。投稿した記事や画像、コメントなども削除されます。</p></details>
 <details class="rv"><summary>そのほかのお困りごと</summary><p>お問い合わせフォームからご連絡ください。</p></details>
 </section>
 
-<section class="s links" id="links" data-say="公開をお待ちください" data-m="happy">
+<section class="s links" id="links" data-no="" data-label="" data-bd="" data-d="check" data-say="公開をお待ちください" data-m="happy">
+<img class="m" src="images/v6/mono-sleeping.webp" alt="">
 <div class="ln"><a href="https://mono-to-watashi.app/terms.html" target="_blank" rel="noopener">利用規約</a><a href="https://mono-to-watashi.app/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://mono-to-watashi.app/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a><a href="https://mono-to-watashi.app/contact.html" target="_blank" rel="noopener">お問い合わせ</a></div>
 <small>© モノとわたし</small>
 </section>
@@ -245,22 +329,27 @@ body{background:linear-gradient(180deg,#EAF7EF 0%,#F6F3E8 100%) fixed;height:100
 </main>
 <script>
 (function(){
-var sc=document.getElementById('sc'),q=new URLSearchParams(location.search);
-// 表示確認用: ?s=段のid  ?t=アニメの秒
+var sc=document.getElementById('sc'),q=new URLSearchParams(location.search),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(q.get('t')){var st=document.createElement('style');st.textContent='*{animation-play-state:paused!important;animation-delay:-'+q.get('t')+'s!important}.rv{transition:none!important}';document.head.appendChild(st)}
-if(q.get('s')){var el=document.getElementById(q.get('s'));if(el){sc.style.scrollBehavior='auto';sc.scrollTop=el.offsetTop-(q.get('o')?+q.get('o'):0)}}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{root:sc,threshold:.15});
+if(q.get('s')){var el=document.getElementById(q.get('s'));if(el){sc.style.scrollBehavior='auto';sc.scrollTop=el.offsetTop+(+q.get('o')||0)}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('.cnt'))count(e.target)}})},{root:sc,threshold:.15});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
 if(q.get('s'))document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
-var arts=document.querySelectorAll('.art');
+function count(box){box.querySelectorAll('.cnt').forEach(function(c){if(c.dataset.done||rm||q.get('s'))return;c.dataset.done=1;var to=+c.dataset.to,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1100);c.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+var arts=document.querySelectorAll('.art,.mq');
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{root:sc,threshold:.05});
 arts.forEach(function(a){a.classList.add('paused');io2.observe(a)});
-var secs=document.querySelectorAll('section[data-say]'),say=document.getElementById('say'),imgs=document.querySelectorAll('.mw img'),links=document.querySelectorAll('.nav a[data-k]');
-function upd(){var y=sc.scrollTop+sc.clientHeight*.4,cur=secs[0];secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
-say.textContent=cur.dataset.say;imgs.forEach(function(i){i.classList.toggle('on',i.dataset.m===cur.dataset.m)});
-var k=cur.id;if(k==='f2'||k==='f3')k='f1';links.forEach(function(a){a.classList.toggle('on',a.dataset.k===k)})}
-sc.addEventListener('scroll',upd,{passive:true});upd();
-document.querySelectorAll('.nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})})});
+var secs=document.querySelectorAll('section[data-say]'),say=document.getElementById('say'),mi=document.querySelectorAll('.mw img'),ds=document.querySelectorAll('.rt .scr>*'),links=document.querySelectorAll('#toc a[data-k]'),bn=document.getElementById('bn'),bl=document.getElementById('bl'),bd=document.getElementById('bd');
+var pxs=[].slice.call(document.querySelectorAll('.px[data-p]')),cur=null,ticking=false;
+function upd(){var y=sc.scrollTop,mid=y+sc.clientHeight*.4,c=secs[0];secs.forEach(function(s){if(s.offsetTop<=mid)c=s});
+if(c!==cur){cur=c;say.textContent=c.dataset.say;mi.forEach(function(i){i.classList.toggle('on',i.dataset.m===c.dataset.m)});ds.forEach(function(d){d.classList.toggle('on',d.dataset.d===c.dataset.d)});document.querySelector('.rt').classList.toggle('nodev',c.dataset.d==='none');
+if(c.dataset.no){bn.textContent=c.dataset.no;bl.textContent=c.dataset.label;bd.textContent=c.dataset.bd}
+var k=c.id;if(k==='f2'||k==='f3')k='f1';links.forEach(function(a){a.classList.toggle('on',a.dataset.k===k)})}
+if(!rm)pxs.forEach(function(e){var s=e.closest('section'),d=(y+sc.clientHeight/2)-(s.offsetTop+s.offsetHeight/2);e.style.setProperty('--py',(d*parseFloat(e.dataset.p)).toFixed(1)+'px')});ticking=false}
+sc.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+document.querySelectorAll('.dev.inpage').forEach(function(d){var r=getComputedStyle(d).getPropertyValue('--r');if(r)d.style.setProperty('--r',r.trim())});
+upd();
+document.querySelectorAll('#toc a[href^="#"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})})});
 })();
 </script>
 </body></html>
