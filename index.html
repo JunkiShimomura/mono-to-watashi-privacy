@@ -65,6 +65,7 @@ h1 span+span{padding-top:1.1em}
 .diag .about{margin-top:6px;font-size:11px;line-height:1.55;font-weight:600}
 .foot{position:absolute;left:14px;right:14px;bottom:calc(48px + env(safe-area-inset-bottom));background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:6px 18px;text-align:center}
 .foot p:first-child{font-size:12px;line-height:18px}
+a.store{color:inherit;text-decoration:none}
 .foot p+p{font-size:17px;font-weight:800;line-height:24px;color:var(--green)}
 /* 続きがあることを示す矢印（2画面目へ） */
 .down{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center}
@@ -203,7 +204,7 @@ h1 span+span{padding-top:1.1em}
   <h1><span>裏の小さい字、</span><span>読めますか。</span></h1>
  </div>
  <div class="live" id="live" aria-live="polite"></div>
- <div class="foot"><p>成分表を撮って、成分の意味を調べる</p><p>App Store で 公開準備中</p></div>
+ <div class="foot"><p>成分表を撮って、成分の意味を調べる</p><p><a class="store" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store でダウンロード</a></p></div>
  <a class="down" href="#answer" aria-label="読み取りの結果へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
 
@@ -280,7 +281,7 @@ h1 span+span{padding-top:1.1em}
 </section>
 
 <section class="end" id="end">
- <h2 class="rv">App Store で<br>公開準備中</h2>
+ <h2 class="rv"><a class="store" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store で<br>ダウンロード</a></h2>
  <div>
   <nav class="panel">
    <a href="https://mono-to-watashi.app/terms.html" target="_blank" rel="noopener">利用規約</a>
@@ -292,7 +293,7 @@ h1 span+span{padding-top:1.1em}
  </div>
 </section>
 </div>
-<div class="side right"><p>App Store で<br>公開準備中</p></div>
+<div class="side right"><p><a class="store" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store で<br>ダウンロード</a></p></div>
 </main>
 <template id="ings">
  <div class="card ing" style="--c:#33a3f0;--t:#0a6bb3"><h2><span class="tag"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12.5z"/></svg></i></span>グリセリン<span class="tag"><b>保湿成分</b></span></h2><p class="desc"></p></div>
@@ -316,10 +317,10 @@ function place(){
   marks[i].setAttribute("x",x-3);marks[i].setAttribute("y",y-21);marks[i].setAttribute("width",w+6);marks[i].setAttribute("height",28);
  });
 }
-// 読み取り後の位置で、ボトル(口 y=600 〜 底 y=1370)が、公開準備中の表示より上に収まる大きさにする
+// 読み取り後の位置で、ボトル(口 y=600 〜 底 y=1370)が、ダウンロードの表示より上に収まる大きさにする
 function fit(){
  const W=$("stage").clientWidth,H=$("stage").clientHeight,C=$("live").offsetHeight;
- // 上から: ボトル → ラベル下端(y=1208)の下に説明 → 公開準備中(上端は下から102px) → 矢印
+ // 上から: ボトル → ラベル下端(y=1208)の下に説明 → ダウンロードの表示(上端は下から102px) → 矢印
  const s=Math.max(W/1024,Math.min(.8,(H-118)/770,(H-124-C)/608));
  let top=Math.max(10,Math.min(H-108-770*s,H-114-C-608*s)); // ボトルの口の上の余白
  top=Math.max(top,H-936*s); // 写真の下端(y=1536)を画面の下端まで届かせる
