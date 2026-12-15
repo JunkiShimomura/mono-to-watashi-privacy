@@ -63,12 +63,13 @@ h1 span+span{padding-top:1.1em}
 .pills span{background:rgb(255 255 255/.22);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:800;line-height:18px}
 .pills b{font-size:15px;margin-left:5px}
 .diag .about{margin-top:6px;font-size:11px;line-height:1.55;font-weight:600}
-.foot{position:absolute;left:14px;right:14px;bottom:calc(48px + env(safe-area-inset-bottom));background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:6px 18px;text-align:center}
+.foot{position:absolute;left:14px;right:14px;bottom:calc(122px + env(safe-area-inset-bottom));background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:6px 18px;text-align:center}
 .foot p:first-child{font-size:12px;line-height:18px}
 a.store{color:inherit;text-decoration:none}
+.dl{position:fixed;z-index:50;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(min(100vw,420px) - 28px);transform:translateX(-50%);height:54px;border-radius:27px;background:var(--green);color:#fff;font-size:17px;font-weight:800;text-decoration:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgb(48 183 123/.38)}
 .foot p+p{font-size:17px;font-weight:800;line-height:24px;color:var(--green)}
 /* 続きがあることを示す矢印（2画面目へ） */
-.down{position:absolute;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center}
+.down{position:absolute;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center}
 .down::after{content:"";position:absolute;inset:-6px}
 .down svg{width:18px;height:18px;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,60%,100%{transform:none}80%{transform:translateY(3px)}}
@@ -155,7 +156,7 @@ a.store{color:inherit;text-decoration:none}
 .faq summary::after{content:"＋";font-size:18px;color:var(--green)}
 .faq details[open] summary::after{content:"－"}
 .faq details p{padding:0 0 18px;font-size:14px;line-height:1.95;font-weight:600}
-.end{display:flex;flex-direction:column;gap:24px;padding:8px 16px calc(32px + env(safe-area-inset-bottom))}
+.end{display:flex;flex-direction:column;gap:24px;padding:8px 16px calc(96px + env(safe-area-inset-bottom))}
 .end h2{padding:0 8px;font-size:min(32px,8.4vw);color:var(--green);white-space:nowrap}
 .end nav{padding:4px 18px}
 .end nav a{display:block;padding:14px 0;font-size:14px;line-height:22px;text-decoration:none}
@@ -204,7 +205,6 @@ a.store{color:inherit;text-decoration:none}
   <h1><span>裏の小さい字、</span><span>読めますか。</span></h1>
  </div>
  <div class="live" id="live" aria-live="polite"></div>
- <div class="foot"><p>成分表を撮って、成分の意味を調べる</p><p><a class="store" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store でダウンロード</a></p></div>
  <a class="down" href="#answer" aria-label="読み取りの結果へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
 
@@ -295,6 +295,7 @@ a.store{color:inherit;text-decoration:none}
 </div>
 <div class="side right"><p><a class="store" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store で<br>ダウンロード</a></p></div>
 </main>
+<a class="dl" href="https://apps.apple.com/jp/app/%E3%83%A2%E3%83%8E%E3%81%A8%E3%82%8F%E3%81%9F%E3%81%97/id6843844128" target="_blank" rel="noopener">App Store でダウンロード</a>
 <template id="ings">
  <div class="card ing" style="--c:#33a3f0;--t:#0a6bb3"><h2><span class="tag"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12.5z"/></svg></i></span>グリセリン<span class="tag"><b>保湿成分</b></span></h2><p class="desc"></p></div>
  <div class="card ing" style="--c:#33a3f0;--t:#0a6bb3"><h2><span class="tag"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12.5z"/></svg></i></span>セラミドNP<span class="tag"><b>保湿成分</b></span></h2><p class="desc"></p></div>
