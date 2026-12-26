@@ -1,0 +1,124 @@
+/* 書体はアプリと同じ(iPhoneの標準)。ほかの端末では Noto Sans JP */
+@font-face{font-family:Noto;font-weight:400;src:url(fonts/noto.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:600 700;src:url(fonts/noto-b.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1c1c1e;--sub:#5d6166;--green:#30b77b;--deep:#1f8f5f;--soft:#e9f6ef;--paper:#f9f9f7;--line:#ececea;--sun:linear-gradient(180deg,#ffe564,#fbd03c);--mint:linear-gradient(160deg,#c9efb8,#5fd09a);--shadow:0 0 0 .5px rgb(20 60 45/.07),0 1px 2px rgb(20 50 40/.06),0 8px 24px rgb(20 60 45/.09);--pad:max(16px,env(safe-area-inset-left));--g:"Hiragino Sans",Noto,system-ui,sans-serif;--bar:56px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font:400 15px/1.75 var(--g);color:var(--ink);font-feature-settings:"palt";line-break:strict;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.brand,b,summary,th{font-weight:600}
+h1 span,h2 span,p span,li span{display:inline-block}
+a{color:inherit;text-underline-offset:4px}img{max-width:100%}
+:focus-visible{outline:2.5px solid var(--green);outline-offset:3px}
+
+.stage{position:relative}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1;padding:calc(15px + env(safe-area-inset-top)) var(--pad) 0;transition:color .3s}
+.brand img{border-radius:7px;width:27px;height:27px;box-shadow:0 0 0 .5px #15181c1a,0 1px 3px rgb(20 50 40/.12)}
+.cap h1{font-size:clamp(33px,10vw,46px);line-height:1.3;letter-spacing:.005em}
+.cap h1 span{display:block}
+.cap h2{font-size:clamp(21px,6.1vw,30px);line-height:1.42}
+.cap[data-i="1"] h2 span{display:block}
+.txt>p,.txt ul{font-size:13.5px;line-height:1.7}
+.cap[data-i="0"] .txt>p span:first-child{display:block}
+.txt .note{font-size:12.5px;line-height:1.7;color:var(--sub)}
+.txt ul{list-style:none}.txt li{padding:8px 0 8px 17px;font-size:13px;line-height:1.5;position:relative;color:var(--sub);transition:color .3s}
+.txt li+li{border-top:.5px solid #dcdfdd}
+.txt li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:#d5e6dc;transition:.35s}
+.ing h3{font-size:15.5px;line-height:1.4;display:flex;align-items:center;gap:8px;color:var(--deep)}
+.ing b{font-size:11.5px;line-height:1;padding:5px 9px;border-radius:99px;background:#b9d8fb;color:#1f5f9e}
+.ing b.care{background:#ffd3c4;color:#a2452a}
+.ing p{font-size:13px;line-height:1.65;margin-top:4px;color:#3c4043}
+/* 説明は、どの場面も同じ白いカードに */
+.txt{background:#fff;border-radius:20px;padding:13px 16px;box-shadow:var(--shadow);position:relative}
+.cap[data-i="3"] .txt{padding-block:4px}
+
+.three .tour{height:1000vh;height:1000svh}
+.three .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.three .brand{position:relative;z-index:3}.night .brand,.three .cap[data-i="2"] h2{color:#fff}
+.three .cap{position:absolute;z-index:2;inset:0 0 auto;height:100vh;height:100svh;padding:calc(54px + env(safe-area-inset-top)) var(--pad) calc(var(--bar) + 28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;will-change:opacity}
+.three .cap:not([data-i="0"]){opacity:0;visibility:hidden}
+.three .still{display:none}
+.three .ings{display:grid}.three .ing{grid-area:1/1;opacity:0;transition:opacity .3s}.three .ing.on{opacity:1}
+.three #reads.act li.on{color:var(--ink);font-weight:600}.three #reads.act li.on::before{background:var(--green);box-shadow:0 0 0 3.5px #30b77b2e}
+
+/* 続きがある印 */
+.down{display:none}.three .down{display:grid;place-items:center;position:absolute;right:12px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--soft)}
+.down svg{width:16px;height:16px;fill:none;stroke:var(--deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,60%,100%{transform:none}80%{transform:translateY(3px)}}
+html:not(.three) .cap{padding:26px var(--pad) 40px;text-align:center}
+html:not(.three) .brand{position:absolute}html:not(.three) .cap[data-i="0"]{padding-top:66px}
+html:not(.three) .cap[data-i="1"]{background:linear-gradient(#e9f8ef,#8fdcb8)}html:not(.three) .cap[data-i="2"]{background:linear-gradient(#3a90ef,#2cbcbf)}html:not(.three) .cap[data-i="2"] h2{color:#fff}html:not(.three) .cap[data-i="3"]{background:linear-gradient(#fff6ea,#ffdcb4)}html:not(.three) .cap[data-i="4"]{background:linear-gradient(#a9d8fa,#eef8fd)}
+html:not(.three) .txt{margin:12px auto 0;max-width:460px}
+html:not(.three) .cap ul,html:not(.three) .ings{text-align:left}
+html:not(.three) .ing+.ing{margin-top:12px;padding-top:12px;border-top:.5px solid #dcdfdd}
+.still{display:block;width:min(100%,460px);height:auto;margin:18px auto 0;border-radius:22px}
+
+.below{background:linear-gradient(#f3f7f2,var(--paper) 220px);position:relative}
+.below>*{padding-inline:max(var(--pad),calc(50vw - 490px))}
+.price{padding-block:14px 20px;display:grid;gap:14px;align-items:start}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.price table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+.price col.k{width:27%}.price col.f{width:29%}
+.price th,.price td{white-space:nowrap;vertical-align:middle}
+.price thead th{height:84px;font-size:14px;line-height:1.4}
+.price thead .pro{font-size:12px;color:var(--sub)}
+.price thead b{display:block;font-size:min(29px,7.6vw);line-height:1.3;color:var(--ink)}
+.price small{font-size:12px;font-weight:400}
+.price tbody th{font-size:13.5px;text-align:left}
+.price tbody tr{border-top:.5px solid #dcdfdd}
+.price tbody td{padding:12px 0;font-size:13px}
+.num{display:inline-flex;align-items:baseline;justify-content:center;width:76px;height:76px;line-height:76px;border-radius:50%;background:var(--soft);color:var(--deep);box-shadow:inset 0 0 0 .8px #cfe8da}
+.pro .num{width:112px;height:84px;line-height:84px;border-radius:24px;background:radial-gradient(90% 80% at 28% 12%,#fff6,transparent 60%),var(--sun);color:var(--ink);box-shadow:inset 0 -1px 0 #e9b92a66,inset 0 1px 0 #fff9,0 5px 14px rgb(214 164 20/.22)}
+.num b{font-size:26px;margin-right:2px;letter-spacing:-.01em}.pro .num b{font-size:38px}
+.trial{margin-top:6px;padding:13px;background:var(--soft);color:var(--deep);border-radius:16px;text-align:center;font-weight:600;font-size:15.5px}
+.panel>p:first-child{font-size:14px}
+.panel ul{list-style:none;margin-top:10px}
+.panel li{padding:10px 0 10px 27px;line-height:1.6;font-size:14px;position:relative;border-top:.5px solid #dcdfdd}
+.panel li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:14px;background:radial-gradient(70% 60% at 32% 24%,#fff9,transparent 70%),var(--mint);border-radius:50%}.panel li:nth-child(even)::before{background:radial-gradient(70% 60% at 32% 24%,#fff9,transparent 70%),var(--sun);border-radius:4.5px;transform:rotate(12deg)}
+.fine{font-size:12.5px;line-height:1.9;color:var(--sub);padding:6px 4px}
+.faq{padding-block:40px 20px}
+.faq h2{font-size:clamp(21px,6.1vw,34px);line-height:1.42;margin-bottom:14px}
+.faq .panel{padding:2px 18px}
+.faq details+details{border-top:.5px solid #dcdfdd}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:16px 0;font-size:14.5px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:26px;height:26px;border-radius:50%;flex:none;background:linear-gradient(var(--deep),var(--deep)) 50%/11px 1.8px no-repeat,linear-gradient(var(--deep),var(--deep)) 50%/1.8px 11px no-repeat,var(--soft)}
+[open]>summary::after{background-size:11px 1.8px,0 0,auto}
+details p{padding-bottom:16px;font-size:14px;color:#3c4043}
+footer{padding-block:26px calc(var(--bar) + 44px + env(safe-area-inset-bottom));font-size:13.5px;color:var(--sub)}
+footer nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px}
+footer a{padding:10px 2px;text-decoration:none}
+footer small{display:block;margin:16px 2px 0;font-size:12px}
+
+/* アプリの「成分表を撮る」と同じ、黄色いボタン */
+.dl{position:fixed;z-index:9;left:var(--pad);right:var(--pad);bottom:calc(14px + env(safe-area-inset-bottom));height:var(--bar);background:radial-gradient(60% 90% at 22% 0,#fff8,transparent 70%),var(--sun);color:var(--ink);border-radius:20px;font:600 16px/1 var(--g);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:inset 0 0 0 .6px #e6b52a80,inset 0 1px 0 #fffb,0 1px 2px rgb(120 90 0/.14),0 8px 22px rgb(190 145 10/.26)}
+.dl::after{content:"";width:17px;height:13px;background:var(--deep);-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 13' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 6.5h14M10.2 1.4l5.2 5.1-5.2 5.1'/%3E%3C/svg%3E")}
+@media(max-width:899px) and (max-height:600px) and (max-aspect-ratio:5/4){
+ .three .cap{padding-top:calc(44px + env(safe-area-inset-top));padding-bottom:calc(var(--bar) + 18px)}.three .brand{padding-top:10px}.dl{--bar:50px;bottom:9px}
+ .three .cap h1{font-size:31px}.three .cap h2{font-size:20px;line-height:1.36}.three .txt li{font-size:12.5px;padding-block:5px}.three .txt li::before{top:11px}.three .ing p{font-size:12.5px;line-height:1.5;margin-top:2px}.three .cap .txt>p{line-height:1.6}
+ .txt{padding-block:9px}
+}
+@media(min-width:900px),(min-aspect-ratio:5/4){
+ .brand{font-size:17px;padding:32px 5vw 0}.brand img{width:34px;height:34px;border-radius:9px}
+ .three .cap{width:min(43vw,680px);padding:0 0 0 5vw;justify-content:center;gap:26px}
+ .cap h1{font-size:clamp(42px,4.6vw,78px)}.cap h2{font-size:clamp(26px,2.6vw,46px)}
+ .txt>p,.txt ul{font-size:17px}.txt li{font-size:15.5px;padding-block:13px}.txt li::before{top:21px}.txt .note{font-size:14px}
+ .txt{padding:20px 24px;border-radius:24px}.cap[data-i="3"] .txt{padding:8px 24px;border-radius:24px}
+ .ing h3{font-size:21px}.ing b{font-size:13px}.ing p{font-size:16px;line-height:1.85;margin-top:8px}
+ .dl{left:5vw;right:auto;bottom:34px;padding:0 30px;font-size:16.5px}
+ .price{grid-template-columns:1fr 1fr;gap:22px;padding-block:40px 30px}.price .fine{grid-column:1/-1}.panel{padding:26px}.faq .panel{padding:6px 26px}
+}
+/* 横向きのスマホ */
+@media(max-height:500px) and (min-aspect-ratio:5/4){
+ .brand{font-size:14px;padding:16px 5vw 0}.brand img{width:26px;height:26px;border-radius:7px}
+ .three .cap{padding-bottom:26px;gap:10px;width:45vw}.cap h1{font-size:30px}.cap h2{font-size:20px}
+ .txt>p,.txt ul{font-size:13.5px}.txt li{font-size:12px;padding-block:5px}.txt li::before{top:11px}.txt .note{font-size:12px;margin-top:0}
+ .txt{padding:9px 14px;border-radius:16px}.cap[data-i="3"] .txt{padding:2px 14px;border-radius:16px}
+ .ing h3{font-size:15px}.ing b{font-size:11px}.ing p{font-size:12px;line-height:1.55;margin-top:2px}
+ .dl{--bar:42px;bottom:12px;padding:0 20px;font-size:14px;border-radius:15px}
+}
+/* タブレットの縦向き */
+@media(min-width:600px) and (max-width:899px) and (max-aspect-ratio:5/4){
+ .cap h1{font-size:60px}.cap h2{font-size:36px}.txt>p,.txt ul,.ing p{font-size:18px}.txt li{font-size:17px}.txt li::before{top:17px}.ing h3{font-size:21px}.txt .note{font-size:15px}.dl{left:50%;right:auto;width:420px;margin-left:-210px}
+ .txt{padding:18px 24px}
+}
