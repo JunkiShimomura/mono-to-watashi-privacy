@@ -60,7 +60,7 @@ void main(){ vec2 q = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / dpr; 
 async function start(T) {
   const $ = id => document.getElementById(id), { min, max, abs, sin, cos, exp, floor, PI, hypot, round } = Math;
   const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
-  const tour = $('tour'), stage = $('stage'), dl = $('dl'), caps = [...stage.querySelectorAll('.cap')], ings = [...$('ings').children], reads = [...$('reads').children];
+  const tour = $('tour'), stage = $('stage'), dl = $('dl'), caps = [...stage.querySelectorAll('.cap')], ings = [...$('ings').children];
   const load = src => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ng(new Error(src)); i.src = 'top/img/' + src; });
   const MONO = [['normal', [0]], ['thinking', [1, 2, 3]], ['happy', [5, 6, 7]], ['excited', [8]], ['love', [9]]];
   const monos = await Promise.all(MONO.map(m => load(`mono-${m[0]}.webp`)));
@@ -87,14 +87,14 @@ async function start(T) {
 
   // ---------- 形のならび。100ほどの目盛りで置く。o: t 傾き, g つや, s 影, b ふちの色, bw ふちの太さ(px), a 濃さ ----------
   const R = (x, y, w, h, r, c, o) => ({ x, y, w, h, r, c, ...o }), C = (x, y, d, c, o) => R(x, y, d, d, d / 2, c, o), hair = { b: '#dfe9e3', bw: .8 };
-  const NAMES = ['水', 'グリセリン', 'BG', 'セラミドNP', 'ヒアルロン酸Na', 'フェノキシエタノール'], LEFT = -35, FS = 5.7, OPEN = 28, ROWS = on => { let y = -32; return NAMES.map((_, i) => { const h = i === on ? OPEN : 8.9; y += h; return y - h / 2; }); };
+  const NAMES = ['水', 'グリセリン', 'BG', 'セラミドNP', 'ヒアルロン酸Na', 'フェノキシエタノール'], LEFT = -35, FS = 5.7, OPEN = 28, ROWS = on => { let y = -30.6; return NAMES.map((_, i) => { const h = i === on ? OPEN : 8.9; y += h; return y - h / 2; }); };
   const pen = document.createElement('canvas').getContext('2d'); pen.font = `600 100px ${FACE}`; const wide_ = t => pen.measureText(t).width / 100;
-  const label = on => { const em = wide_(NAMES[on]), big = min(11.6, 73 / em); return { w: 100, h: 98, on, big, half: em * big / 2 + 8.6, rows: ROWS(on), p: [R(0, 2, 88, 88, 7.5, [WHITE, '#fdfefd'], { t: -.045, s: 5, ...hair }), { handle: 1, c: ['#43c48c', '#2aa56d'], w: 7, h: 24, r: 3.5, g: .7, s: 2.4 }] }; };
+  const label = on => { const em = wide_(NAMES[on]), big = min(11.6, 73 / em); return { w: 100, h: 98, on, big, half: em * big / 2 + 8.6, rows: ROWS(on), p: [R(0, 2, 88, 88, 7.5, [WHITE, '#fdfefd'], { t: -.045, s: 5, ...hair }), ...NAMES.map((n, i) => { const w = max(13, wide_(n) * FS); return R(LEFT + w / 2, ROWS(on)[i], w, 3, 1.5, ['#d3ecdf', '#c3e4d3'], { a: i === on ? 0 : 1 }); }), { handle: 1, c: ['#43c48c', '#2aa56d'], w: 7, h: 24, r: 3.5, g: .7, s: 2.4 }] }; };
   const hand = (len, w, a, c, x = 0, y = 6) => R(x + sin(a) * len * .4, y - cos(a) * len * .4, w, len, w / 2, c, { t: a, s: .8 });
   const card = c => [R(0, 0, 98, 100, 9, WHITE, { s: 5, ...hair }), R(0, -19, 90, 54, 5.6, c)], mini = (a, k = .54) => a.map(q => q && { ...q, x: q.x * k, y: q.y * k - 20.6, w: q.w * k, h: q.h * k, r: Array.isArray(q.r) ? q.r.map(n => n * k) : q.r * k, s: (q.s || 0) * k });
   // 動画の再生バーと、要点の3行
   const player = [R(3.6, 3.6, 69, 1.5, .75, WHITE, { a: .75 }), { ...R(3.6, 3.6, 69, 1.5, .75, GREEN), play: 1 }, C(-38, 3.4, 8.4, WHITE, { s: 1 })], gist = w => [17.6, 28.8, 40].flatMap((y, i) => [C(-38, y, 7.6, SOFT, { b: '#cfe8da', bw: .8 }), R(-31 + w[i] / 2, y - 1.7, w[i], 2.5, 1.25, '#cfd9d4'), R(-31 + w[i] * .31, y + 2.3, w[i] * .62, 2, 1, '#e6ecea')]);
-  const RAD = [[3, '保湿'], [1, '油分・バリア'], [1, '鎮静・肌荒れ'], [1, '美白・透明感'], [0, 'ハリ・弾力']], RR = 18.5, RY = 22, ray = (i, r) => [sin(i * PI * .4) * r, RY - cos(i * PI * .4) * r], reach = v => RR * (.07 + v / 3 * .93);
+  const RAD = [[3, '保湿'], [1, '油分・バリア'], [1, '鎮静・肌荒れ'], [1, '美白・透明感'], [0, 'ハリ・弾力']], RR = 26, RY = 15.5, ray = (i, r) => [sin(i * PI * .4) * r, RY - cos(i * PI * .4) * r], reach = v => RR * (.07 + v / 3 * .93);
   const meat = (x, y, w, h, t, k, alt) => R(x, y, w, h, alt ? [k, 2.2, k, 2.2] : [2.2, k, 2.2, k], ['#ffd2bd', '#f8a78c'], { t, g: .8, s: 1.4 }), fat = (x, y, w, t) => R(x, y, w, 1.5, .75, '#fff1e8', { t, a: .85 }), leek = (x, y, t) => R(x, y, 6.4, 3, 1.4, ['#c5efaa', '#74cf83'], { t, g: .7, s: .7, b: '#eefbe2', bw: .7 });
 
   // 街: アプリの「買い物メモ」の絵と同じ並び
@@ -116,17 +116,17 @@ async function start(T) {
     out.push(...bottle(-4, 9, ['#ffb8d4', '#f58ab8']), ...bottle(1.6, 9, ['#5fcb98', '#2fae76'], 7), ...pack(8.6, 9, SUN), ...bottle(15.6, 9, ['#a6cdfb', '#6ea6ee']), R(6.6, 9.5, 28.8, .9, 0, WHITE), ...pack(-3.4, 17.8, ['#ffc889', '#f7a04c'], 5), ...pack(3.2, 17.8, ['#c7b4f3', '#9c82de'], 5), ...bottle(9.4, 17.8, ['#a6cdfb', '#6ea6ee'], 5.4), ...pack(15.8, 17.8, ['#ffb8d4', '#f58ab8'], 6), R(6.6, 18.3, 28.8, .9, 0, WHITE), R(1, 8, 2.2, 26, 1, WHITE, { t: .5, a: .16 }));
     out.push(R(34.4, 11.4, 19, 23.6, [2.2, 2.2, .4, .4], WHITE, { b: '#dce7e2', bw: .8, s: .5 }), R(34.4, 11.9, 16, 21, [1.4, 1.4, .3, .3], ['#dcf3f8', '#bfe5ef']), R(34.4, 11.9, .9, 21, 0, WHITE), R(32.3, 12.6, .9, 5, .45, GREEN), R(36.5, 12.6, .9, 5, .45, GREEN), R(17, -4, 59, 2, 0, '#3f8f6b', { a: .16 }));
     for (let i = 0; i < 9; i++) out.push(R(17 + (i - 4) * 6.7, -7.6, 6.75, 9, [i ? 0 : 1.4, i < 8 ? 0 : 1.4, 3.3, 3.3], i % 2 ? ['#ffec86', '#f9d74c'] : ['#37bd86', '#2aa873'], { g: .35, s: .6 }));
-    out.push(R(17, -16.8, 41, 9.6, [2.4, 2.4, 0, 0], ['#3cc48c', '#2db079'], { g: .25 }), R(-13.6, 21.2, 8.4, 4.8, [.6, .6, 1.4, 1.4], ['#d9ae83', '#bf9067'], { g: .4, s: .8 }), R(-13.6, 19, 8.8, 1, .5, '#b18358'));
+    out.push(R(17, -16.8, 19, 9.6, [2.4, 2.4, 0, 0], ['#3cc48c', '#2db079'], { g: .25 }), R(-13.6, 21.2, 8.4, 4.8, [.6, .6, 1.4, 1.4], ['#d9ae83', '#bf9067'], { g: .4, s: .8 }), R(-13.6, 19, 8.8, 1, .5, '#b18358'));
     // お店の近くを示す点線
     const zx = 16, zy = ground + 5.6, zw = 82, zh = 8.6; out.push(R(zx, zy, zw, zh, zh / 2, ['#bfe6cc', '#d3eed9'], { a: .75 }));
     for (let i = 0; i < 34; i++) { const a = zw - zh, P = 2 * a + PI * zh, d = i / 34 * P; let x, y, t = 0; if (d < a) { x = -a / 2 + d; y = -zh / 2; } else if (d < a + PI * zh / 2) { t = (d - a) / (zh / 2); x = a / 2 + sin(t) * zh / 2; y = -cos(t) * zh / 2; } else if (d < 2 * a + PI * zh / 2) { x = a / 2 - (d - a - PI * zh / 2); y = zh / 2; } else { t = PI + (d - 2 * a - PI * zh / 2) / (zh / 2); x = -a / 2 + sin(t) * zh / 2; y = -cos(t) * zh / 2; } out.push(R(zx + x, zy + y, 2.8, .7, .35, GREEN, { t })); }
     out.push(R(0, ground + 20, 420, 20, 0, ['#8c97a8', '#98a2b1']), R(0, ground + 10.3, 420, .8, 0, '#c9c2b6')); for (let i = -4; i < 5; i++) out.push(R(i * 13, ground + 14, 7.4, .9, .3, WHITE, { a: .95 }));
-    out.push({ sheet: 1, c: PAPER }, R(0, -36.6, 92, 15.4, 6.4, WHITE, { s: 3.2, b: '#8fdcb9', bw: 1.3, up: 1 })); return out;
+    out.push({ sheet: 1, c: PAPER }, R(0, -37, 94, 14, 6, WHITE, { s: 3.2, b: '#8fdcb9', bw: 1.3, up: 1 })); return out;
   }
   const dot = (i, v) => { const [x, y] = ray(i, reach(v)); return C(x, y, 2.5, WHITE, { s: .9, b: '#5bbdf0', bw: 1 }); };
   const ART = [
     { w: 100, h: 100, p: [] }, label(1), label(3), label(5),
-    { w: 100, h: 116, p: [R(0, 0, 100, 100, 0, WHITE, { a: 0 }), C(0, -41, 24, WHITE, { a: .20 }), C(0, -41, 19, WHITE, { s: 2.4 }), R(-37, -53, 24, 7.6, 3.8, WHITE, { s: 1 }), ...RAD.map(([v], i) => dot(i, v)), R(-25, 51.5, 41, 11.6, 5.7, WHITE, { a: .20, b: '#ffffff', bw: .7 }), R(23, 51.5, 51, 11.6, 5.7, WHITE, { a: .20, b: '#ffffff', bw: .7 }), C(-37.4, 51.5, 5.8, ['#c9f2b9', '#5fd49a'], { g: .8, s: .8 }), R(5, 51.5, 5.3, 5.3, 1.5, SUN, { t: .4, g: .8, s: .8 })] },
+    { w: 100, h: 116, p: [R(0, 0, 100, 100, 0, WHITE, { a: 0 }), C(0, -47, 22, WHITE, { a: .20 }), C(0, -47, 17.4, WHITE, { s: 2.4 }), ...RAD.map(([v], i) => dot(i, v)), R(-25, 50, 41, 11.6, 5.7, WHITE, { a: .20, b: '#ffffff', bw: .7 }), R(23, 50, 51, 11.6, 5.7, WHITE, { a: .20, b: '#ffffff', bw: .7 }), C(-37.4, 50, 5.8, ['#c9f2b9', '#5fd49a'], { g: .8, s: .8 }), R(5, 50, 5.3, 5.3, 1.5, SUN, { t: .4, g: .8, s: .8 })] },
     { w: 98, h: 101, p: [...card([SOFT, '#dcf3e7']), ...mini([ R(0, -30, 178, .8, .4, '#8fa39a'), R(-25.5, -7, 22, 27, 5, MINT, { t: .5, g: 1, s: 2 }), R(25.5, -7, 22, 27, 5, MINT, { t: -.5, g: 1, s: 2 }), R(-31.6, 3.6, 21, 3, 1.5, SUN, { t: .5 }), R(31.6, 3.6, 21, 3, 1.5, SUN, { t: -.5 }), R(0, 7, 44, 62, [5, 5, 6, 6], MINT, { g: 1, s: 2.4 }), R(0, -22, 18, 9, [1, 1, 4.5, 4.5], ['#37a67b', '#49b98d']), R(0, -23.4, 15, 6.4, [1, 1, 3.2, 3.2], ['#2d9169', '#37a67b']), R(0, 17, 44, 4.4, 0, SUN), R(0, 24.4, 44, 2, 0, SUN), R(0, 35, 40, .5, .25, WHITE, { a: .55 }), R(10.6, -2, 11.6, 12, [1.4, 1.4, 4, 4], ['#b4f3da', '#6bd6ae'], { s: 1, g: .6 }), R(10.6, -5.4, 9.4, .5, .25, WHITE, { a: .8 }), C(0, -12, 2, SUN, { s: .5 }), C(0, -3, 2, SUN, { s: .5 }), C(0, 6, 2, SUN, { s: .5 }),
       ...[-13.5, 13.5].flatMap(x => [R(x, -27.4, 4.2, 12.6, 1.6, SUN, { g: .8, s: 1.2 }), R(x, -28.6, 4.2, 1, .3, '#d9a92a')]), R(-35, 27, 4.6, 5.8, [1.6, 3, 3, 3], ['#c4e6ff', '#79b9f2'], { t: .4, g: 1, s: .8 }), R(-30.4, 35.6, 3, 3.8, [1, 2, 2, 2], ['#c4e6ff', '#79b9f2'], { t: .4, g: 1, s: .6 })]), ...player, ...gist([56, 47, 40])] },
     { w: 98, h: 101, p: [...card(['#fffbe8', '#fdf1c2']), ...mini([ R(0, -34, 3.4, 9, 1.2, ['#5a6b64', '#40504a']), R(0, -38.6, 15, 5, 2.5, MINT, { g: 1, s: 1.2 }), R(-21, 35.4, 7.4, 15, 3.7, SUN, { t: .5, g: 1, s: 1.8 }), R(21, 35.4, 7.4, 15, 3.7, SUN, { t: -.5, g: 1, s: 1.8 }), R(-20.6, -24, 26, 22, [11, 11, 5, 5], SUN, { t: -.66, g: 1, s: 1.8 }), R(20.6, -24, 26, 22, [11, 11, 5, 5], SUN, { t: .66, g: 1, s: 1.8 }), C(0, 5, 66, MINT, { g: 1, s: 3 }), C(0, 5, 53, ['#3fae84', '#5cc69c']), C(0, 5, 51, CREAM, { b: '#ffffff', bw: 1 }),
@@ -144,7 +144,7 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
   const DECO = 2, TAIL = 12, FORMS = [[0], [1, 2, 3], [4], [5, 6, 7], [8], [9]], KEYS = ['a', 'r', 'k', 'c', 'd', 'e'];
   const layers = FORMS.map((forms, n) => { if (!n) return null; const items = [], P0 = ART[forms[0]].p, add_ = (at, grp, only) => items.push({ at, grp, only, v: new Float32Array(9), m: new Float32Array(15) });
     if (n === 3) { for (let i = 0; i < 4; i++) add_(() => i); forms.forEach(f => { for (let i = 4; i < DECO + ART[f].p.length - TAIL; i++) add_(() => i, 'o' + f, f); }); for (let i = 0; i < TAIL; i++) add_(f => DECO + ART[f].p.length - TAIL + i); }
-    else for (let i = 0; i < DECO + P0.length; i++) add_(() => i, n === 2 && i >= DECO + 4 && i < DECO + 9 ? 'rad' : n === 4 && i === DECO + P0.length - 1 ? 'note' : null);
+    else for (let i = 0; i < DECO + P0.length; i++) add_(() => i, n === 2 && i >= DECO + 3 && i < DECO + 8 ? 'rad' : n === 4 && i === DECO + P0.length - 1 ? 'note' : null);
     const buf = KEYS.map(() => new T.InstancedBufferAttribute(new Float32Array(items.length * 4), 4)), geo = new T.InstancedBufferGeometry(); geo.index = plane.index; geo.setAttribute('position', plane.attributes.position); KEYS.forEach((k, i) => geo.setAttribute(k, buf[i])); geo.instanceCount = items.length;
     return { n, items, buf, arr: buf.map(b => b.array), mesh: add(geo, material(V_PIECE, F_PIECE, PLACE[n]), n + .1), fresh: true }; });
   const groups = Object.fromEntries(['o5', 'o6', 'o7', 'rad', 'note'].map(k => [k, { z: 0, d: 0, x: 0, y: 0 }]));
@@ -158,31 +158,29 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
   const tags = [], tag = (im, i, f, h, x = 0, y = 0, o = {}) => { const n = [0, 1, 1, 1, 2, 3, 3, 3, 4, 5][f[0]]; tags.push({ m: quad(texture(im), o.z || 3, F_IMG, {}, 0, n), n, k: im.k, i, f, h, x, y, a: 1, ...o }); return tags.at(-1); };
   // 成分表
   const L = [1, 2, 3], row = (im, x, y, o) => tag(im, 0, L, o.h, x, y, { soft: 1, ...o });
-  { const t = line(['全成分', 600, 60, '#8fc9ad']); row(t, LEFT + 5.2 * 60 / 78 * t.k / 2 * 1.3 - .4, -36.6, { h: 5.2 }); }
-  NAMES.forEach((n, i) => { const t = line([n + '、', 600, 90, '#57b48b']), h = FS * 1.3; row(t, LEFT + h * t.k / 2 - .3, f => ART[f].rows[i], { h, show: f => ART[f].on !== i }); });
+  row(line(['全成分', 600, 60, '#7dbd9d']), LEFT + 7.2, -37.2, { h: 6 });
   const words = Object.fromEntries(L.map(f => { const im = line([NAMES[ART[f].on], 600, 150, '#000']); return [f, { map: texture(im), k: im.k }]; }));
   const lens = quad(words[1].map, 3.5, F_LENS, { word: { value: new T.Vector2(1, 1) }, unit: { value: 1 }, ink: { value: 1 }, read: { value: 1 } }, 0, 1);
   const badge = quad(texture(draw(160, 160, (x, w) => { const g = x.createLinearGradient(0, 20, 0, 140); g.addColorStop(0, '#4ccb95'); g.addColorStop(1, '#2ba970'); x.fillStyle = '#fff'; x.beginPath(); x.arc(80, 80, 74, 0, 7); x.fill(); x.fillStyle = g; x.beginPath(); x.arc(80, 80, 62, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 14; x.beginPath(); x.moveTo(54, 82); x.lineTo(73, 101); x.lineTo(107, 63); x.stroke(); })), 3.6, F_IMG, {}, 0, 1);
   const PLAY = draw(120, 120, x => { x.fillStyle = GREEN; x.strokeStyle = GREEN; x.lineWidth = 8; x.beginPath(); x.moveTo(50, 40); x.lineTo(80, 60); x.lineTo(50, 80); x.closePath(); x.fill(); x.stroke(); }), NUM = ['1', '2', '3'].map(n => line([n, 600, 64, '#1f8f5f']));
   // 成分診断
-  const T4 = [4], W6 = 600; tag(line(['成分診断', W6, 60, '#2f86e0']), 3, T4, 5.4); tag(line(['全11成分', W6, 64, WHITE]), 0, T4, 6, 39, -53);
+  const T4 = [4], W6 = 600; 
   tag(draw(200, 200, (x) => { const g = x.createLinearGradient(0, 20, 0, 180); g.addColorStop(0, '#5fb1fb'); g.addColorStop(1, '#2f80ee'); x.fillStyle = g; x.beginPath(); x.moveTo(100, 18); x.bezierCurveTo(118, 58, 154, 88, 154, 126); x.arc(100, 126, 54, 0, PI); x.bezierCurveTo(46, 88, 82, 58, 100, 18); x.fill(); x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 10; x.beginPath(); x.arc(100, 126, 34, PI * .62, PI * .95); x.stroke(); }), 2, T4, 11.4);
-  tag(line(['うるおいキープ型', W6, 110, WHITE]), 0, T4, 12, 0, -25); tag(line(['うるおいを保つ成分が、多めの顔ぶれです', W6, 60, WHITE]), 0, T4, 5, 0, -15.6);
+  tag(line(['うるおいキープ型', W6, 110, WHITE]), 0, T4, 13, 0, -29);
   const penta = (x, r, k = () => 1) => { x.beginPath(); for (let i = 0; i < 5; i++) { const q = r * k(i); x.lineTo(400 + sin(i * PI * .4) * q, 400 - cos(i * PI * .4) * q); } x.closePath(); };
   tag(draw(800, 800, x => { x.fillStyle = 'rgba(255,255,255,.07)'; penta(x, 380); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; for (const r of [1, .69, .38]) { x.lineWidth = r === 1 ? 5 : 3.4; penta(x, 380 * r); x.stroke(); } x.lineWidth = 2.6; x.strokeStyle = 'rgba(255,255,255,.34)'; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(400, 400); x.lineTo(400 + sin(i * PI * .4) * 380, 400 - cos(i * PI * .4) * 380); x.stroke(); } }), 0, T4, RR * 800 / 380, 0, RY, { z: .9 + 1.2 });
   tag(draw(800, 800, x => { const g = x.createLinearGradient(0, 40, 0, 620); g.addColorStop(0, 'rgba(255,255,255,.86)'); g.addColorStop(1, 'rgba(255,255,255,.5)'); penta(x, 380, i => reach(RAD[i][0]) / RR); x.fillStyle = g; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 9; x.stroke(); }), 0, T4, RR * 800 / 380, 0, RY, { z: 2.2, grp: 'rad' });
-  RAD.forEach(([v, t], i) => { const [x, y] = ray(i, RR), at = [[0, y - 6.6], [x + 13.6, y - 1.6], [x + 13.6, y + 1.6], [x - 13.6, y + 1.6], [x - 12.4, y - 1.6]][i]; pen.font = `600 54px ${FACE}`; tag(draw(pen.measureText(t).width + 10, 150, (c, w) => { c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `600 54px ${FACE}`; c.fillText(t, w / 2, 36); c.font = `600 80px ${FACE}`; c.fillText(v, w / 2, 106); }), 0, T4, 11, ...at); });
-  tag(line(['うれしい', W6, 62, WHITE], ['5', W6, 88, WHITE, 18]), 9, T4, 8, 3.2); tag(line(['気をつけたい', W6, 62, WHITE], ['2', W6, 88, WHITE, 18]), 10, T4, 8, 3.6);
+  tag(line([RAD[0][1], W6, 80, WHITE]), 0, T4, 7.4, 0, RY - RR - 5);
+  tag(line(['うれしい', W6, 62, WHITE], ['5', W6, 88, WHITE, 18]), 8, T4, 8, 3.2); tag(line(['気をつけたい', W6, 62, WHITE], ['2', W6, 88, WHITE, 18]), 9, T4, 8, 3.6);
   // 記事: 再生の印と番号
   { const at = layers[3].items.length - TAIL - DECO; tag(PLAY, at + 2, [5, 6, 7], 8.4); for (let i = 0; i < 3; i++) tag(NUM[i], at + 3 + i * 3, [5, 6, 7], 5.6); }
   ['記事', '保存', '買い物メモ'].forEach((t, i) => tag(line([t, W6, 60, INK]), i, [9], 5.9, 0, 9.6));
   // 街の看板とお知らせ
-  { const p = ART[8].p, sign = p.findIndex(q => q.y === -16.8), note = p.length - 1, u = .1; tag(draw(560, 100, x => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(6, 26, 78, 56, 12); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 8; x.beginPath(); x.moveTo(32, 24); x.lineTo(32, 14); x.lineTo(58, 14); x.lineTo(58, 24); x.stroke(); x.strokeStyle = '#2db079'; x.lineWidth = 11; x.lineCap = 'butt'; x.beginPath(); x.moveTo(45, 38); x.lineTo(45, 70); x.moveTo(29, 54); x.lineTo(61, 54); x.stroke(); x.fillStyle = '#fff'; x.font = `600 62px ${FACE}`; x.fillText('ドラッグストア', 106, 55, 450); }), sign, [8], 6);
-    tag(draw(1220, 204, x => { const g = x.createLinearGradient(30, 30, 150, 180); g.addColorStop(0, '#94ebc9'); g.addColorStop(1, '#3fbf8f'); x.fillStyle = g; x.beginPath(); x.roundRect(30, 32, 140, 140, 40); x.fill(); const s = x.createRadialGradient(70, 60, 0, 70, 60, 90); s.addColorStop(0, 'rgba(255,255,255,.55)'); s.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = s; x.fill(); x.save(); x.translate(-6, -14); x.strokeStyle = '#fff'; x.lineWidth = 9.5; x.stroke(new Path2D('M68 84h14l13 60h52l12-44H87')); x.fillStyle = '#fff'; for (const a of [103, 138]) { x.beginPath(); x.arc(a, 163, 8, 0, 7); x.fill(); } x.fill(new Path2D('M87 100h72l-12 44H96z')); x.restore(); x.fillStyle = INK; x.font = `600 59px ${FACE}`; x.fillText('ドラッグストアに近づきました', 206, 70, 970); x.font = `400 53px ${FACE}`; x.fillText('買い物メモに3件のアイテムがあります', 206, 142, 970); }), note, [8], 15.4, 0, 0, { grp: 'note' }); }
+  { const p = ART[8].p, sign = p.findIndex(q => q.y === -16.8), note = p.length - 1, u = .1; tag(draw(100, 100, x => { x.translate(5, 0); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(6, 26, 78, 56, 12); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 8; x.beginPath(); x.moveTo(32, 24); x.lineTo(32, 14); x.lineTo(58, 14); x.lineTo(58, 24); x.stroke(); x.strokeStyle = '#2db079'; x.lineWidth = 11; x.lineCap = 'butt'; x.beginPath(); x.moveTo(45, 38); x.lineTo(45, 70); x.moveTo(29, 54); x.lineTo(61, 54); x.stroke(); }), sign, [8], 7.4);
+    tag(draw(1220, 182, x => { x.translate(-6, -11); const g = x.createLinearGradient(30, 30, 150, 180); g.addColorStop(0, '#94ebc9'); g.addColorStop(1, '#3fbf8f'); x.fillStyle = g; x.beginPath(); x.roundRect(30, 32, 140, 140, 40); x.fill(); const s = x.createRadialGradient(70, 60, 0, 70, 60, 90); s.addColorStop(0, 'rgba(255,255,255,.55)'); s.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = s; x.fill(); x.save(); x.translate(-6, -14); x.strokeStyle = '#fff'; x.lineWidth = 9.5; x.stroke(new Path2D('M68 84h14l13 60h52l12-44H87')); x.fillStyle = '#fff'; for (const a of [103, 138]) { x.beginPath(); x.arc(a, 163, 8, 0, 7); x.fill(); } x.fill(new Path2D('M87 100h72l-12 44H96z')); x.restore(); x.fillStyle = INK; x.font = `600 55px ${FACE}`; x.fillText('買い物メモに3件のアイテムがあります', 206, 105, 960); }), note, [8], 14, 0, 0, { grp: 'note' }); }
   const bang = quad(texture(draw(260, 260, x => { x.strokeStyle = '#f9cf3e'; x.lineWidth = 13; for (const a of [-2.5, -1.95, -1.2, -.65]) { x.beginPath(); x.moveTo(130 + cos(a) * 92, 150 + sin(a) * 92); x.lineTo(130 + cos(a) * 120, 150 + sin(a) * 120); x.stroke(); } const g = x.createLinearGradient(0, 80, 0, 220); g.addColorStop(0, '#ffe873'); g.addColorStop(1, '#f9cb35'); x.fillStyle = g; x.beginPath(); x.arc(130, 150, 70, 0, 7); x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.font = `700 104px ${FACE}`; x.fillText('!', 130, 153); })), 4.5, F_IMG, {}, 0, 4);
   // 丸の中の、裏の小さい字
   const tiny = quad(texture(draw(1200, 1200, (x, w) => { x.beginPath(); x.arc(w / 2, w / 2, w * .455, 0, 7); x.clip(); x.fillStyle = '#17684a'; x.font = `600 25px ${FACE}`; const t = '水、グリセリン、BG、セラミドNP、ヒアルロン酸Na、フェノキシエタノール、', k = x.measureText(t).width; for (let r = 0; r < 28; r++) for (let c = -1; c < 3; c++) x.fillText(t, c * k - r * 170 % k, 44 + r * 42); })), 3);
-  const free = quad(texture(line(['無料', 700, 200, '#17684a'])), 3, F_IMG, {}, 0, 5); free.k = 0; { const t = line(['無料', 700, 200, '#17684a']); free.k = t.k; }
   const mono = monos.map((im, i) => ({ n: [0, 1, 3, 4, 5][i], m: quad(texture(im), 4, F_IMG, {}, 0, [0, 1, 3, 4, 5][i]), k: im.width / im.height, f: MONO[i][1], z: i ? 1 : 0, vz: 0, x: null }));
 
   // ---------- 構図 ----------
@@ -207,7 +205,7 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
     stands = ART.map((A, f) => { const { u, x, y, b } = frameOf(f), i = icon[f ? 1 : 0], side = n => wide ? x + n * u : min(x + n * u, W - 40 * u * .385);
       if (f === 0) { const h = min(i.A[2] * 1.58, b.h * .76); return [wide ? i.B[0] : min(i.B[0], W - h * .4), b.y + b.h + (wide ? 0 : 2), h]; }
       if (f < 4) return [x + 38 * u, y - 25 * u, 30 * u]; if (f < 8) return [side(42), y + 53 * u, 36 * u]; // 成分表・カードの角
-      if (f === 8) return [x, y + 31 * u, 33 * u]; return [i.B[0] + i.B[2] * .35, y - 14.4 * u, min(i.A[2] * 1.75, (y - 15 * u - b.y) * .72)]; }); // 札の上に立つ
+      if (f === 8) return [x, y + 31 * u, 33 * u]; return [i.B[0] + i.B[2] * .35, y - 14.4 * u, min(i.A[2] * 2, (y - 15 * u - b.y) * .72)]; }); // 札の上に立つ
   };
   const size0 = size; size = force => { size0(force); layers.forEach(l => { if (l) l.fresh = true; }); };
   stage.prepend(canvas); size(true); new ResizeObserver(() => size()).observe(stage); document.fonts.ready.then(() => size(true));
@@ -216,7 +214,7 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
   const D = [.3, 1.5, .8, 1.25, .9, .4], M = .8, TOTAL = D.reduce((a, b) => a + b) + M * 5;
   const progress = () => { let u = clamp(-tour.getBoundingClientRect().top / max(1, tour.offsetHeight - HL)) * TOTAL; for (let i = 0; i < 6; i++) { const a = i ? i - .2 : 0, b = i < 5 ? i + .2 : 5; if (u <= D[i]) return mix(a, b, u / D[i]); u -= D[i]; if (i < 5) { if (u <= M) return mix(b, i + .8, u / M); u -= M; } } return 5; };
   const hold = query.has('s') ? clamp(+query.get('s'), 0, 5) : null, lp = i => clamp((s - i + .2) / .4), third = i => min(2, floor(lp(i) * 3 + .19));
-  let s = hold ?? progress(), t0 = performance.now(), lt = 0, seen = 0, ingOn = -1, readOn = -2, grow = hold === null ? 0 : 1, vg = 0, near = 0, far_ = 1, k_ = 0;
+  let s = hold ?? progress(), t0 = performance.now(), lt = 0, seen = 0, ingOn = -1, grow = hold === null ? 0 : 1, vg = 0, near = 0, far_ = 1, k_ = 0;
   const formOf = n => n === 1 ? 1 + third(1) : n === 3 ? 5 + third(3) : FORMS[n][0], jump = () => hold !== null || seen < 2;
   const look = { half: 11.5, y: 0, f: 0, ink: 1, wait: 0 }; // 虫めがね
   function layer(l, dt, t) {
@@ -225,7 +223,7 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
     if (l.n === 3) for (const n of FORMS[3]) G('o' + n, f === n, x, y - 19 * u); if (l.n === 2) G('rad', s > 1.8, x, y + RY * u); if (l.n === 4) { const g = goals[8].at(-1).v; G('note', s > 3.82, g[0], g[1]); }
     l.items.forEach((p, i) => {
       if (!live && i >= DECO && !p.grp) return; const g = goals[p.only || f][p.at(f)], o = i * 4, V = p.v, m = p.m; if (!g) return;
-      for (let j = 0; j < 9; j++) { let goal = g.v[j]; if (i < DECO && j === 8) goal += (s - l.n) * .5 + t * .04; if (l.n === 1 && i === DECO + 1 && j < 2) { V[j] = j ? look.hy : look.hx; continue; }
+      for (let j = 0; j < 9; j++) { let goal = g.v[j]; if (i < DECO && j === 8) goal += (s - l.n) * .5 + t * .04; if (l.n === 1 && i === l.items.length - 1 && j < 2) { V[j] = j ? look.hy : look.hx; continue; }
         if (l.n === 3 && i === l.items.length - TAIL + 1 && (j === 0 || j === 2)) { const w = clamp(lp(3) * 3 + .19 - third(3), .04, 1); goal = j ? g.v[2] * w : g.v[0] - g.v[2] * (1 - w) / 2; }
         V[j] += (goal - V[j]) * e; }
       for (let j = 0; j < 15; j++) m[j] += (g.m[j] - m[j]) * e;
@@ -264,20 +262,18 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
     ['a', 'b'].forEach((n, j) => BG[i + j].forEach((c, q) => U[n + q].value.set(...rgb(c)))); U.top.value = i === 4 ? 1 : i ? -1 : 0; // アイコンは、最初の場面と最後の場面だけ
     // 窓が開く場所と形: 緑の丸 → 成分表の四角 → しずくの丸 → 動画の四角 → 太陽の丸
     const F = frameOf(formOf(i)), sun = i === 4 ? goals[8][DECO + ART[8].p.findIndex(p => p.sun)].v : null;
-    const O = i === 0 ? [...I.A, 0] : i === 1 ? [F.x, F.y + 2 * F.u, 10 * F.u, 1] : i === 2 ? [F.x, F.y - 41 * F.u, 9.5 * F.u, 0] : i === 3 ? [F.x, F.y - 19 * F.u, 12 * F.u, 1] : [sun[0], sun[1], sun[2] / 2, 0], sq = O[3], g_ = k ** 1.7, full = max(hypot(O[0], O[1]), hypot(W - O[0], O[1]), hypot(O[0], HL - O[1]), hypot(W - O[0], HL - O[1])) * (sq ? 1.12 : 1.03);
+    const O = i === 0 ? [...I.A, 0] : i === 1 ? [F.x, F.y + 2 * F.u, 10 * F.u, 1] : i === 2 ? [F.x, F.y - 47 * F.u, 8.7 * F.u, 0] : i === 3 ? [F.x, F.y - 19 * F.u, 12 * F.u, 1] : [sun[0], sun[1], sun[2] / 2, 0], sq = O[3], g_ = k ** 1.7, full = max(hypot(O[0], O[1]), hypot(W - O[0], O[1]), hypot(O[0], HL - O[1]), hypot(W - O[0], HL - O[1])) * (sq ? 1.12 : 1.03);
     U.wipe.value.set(O[0], O[1], k > 0 ? mix(O[2], full, g_) : 0, 0); U.wr.value.set(sq ? (1 - k) * .2 : 0, sq ? .24 * (1 - g_) + .01 : 1); U.veil.value = smooth(k / .1);
     // 出ていく場面は少し上へ、入ってくる場面は少し下から。最初と最後の丸と四角は動かさない
     PLACE.forEach((p, n) => { p.side.value = k > 0 && k < 1 ? n === i ? -1 : n === i + 1 ? 1 : 0 : 0; p.tf.value.set(W / 2, H / 2, 1, 0); }); if (k > 0 && k < 1) { const e = smooth(k / .9); if (i) PLACE[i].tf.value.w = -H * .035 * k; if (i < 4) PLACE[i + 1].tf.value.set(W / 2, H / 2, i === 3 ? 1 : mix(.93, 1, e), H * .045 * (1 - e)); }
     if (hold !== null) grow = 1; else for (let q = 0; q < 4; q++) { vg += ((1 - grow) * 120 - vg * 14) * dt / 4; grow += vg * dt / 4; } const g = max(0, grow);
     const [ax, ay, r] = I.A, [bx, by, h] = I.B, sway = sin(t * .8) * .02, far = s < 1 ? s * .5 : 0; U.gA.value.set(ax, ay, r * g, 0); const j = smooth((g - .55) / .45); U.gB.value.set(mix(ax, bx, j) + far * r * .2, by + sin(t * 1.1) * 2, h * g, .6 + sway + far + (1 - g) * 2); U.neck.value = r * .3 * j;
     tiny.visible = shown(0); tiny.u.alpha.value = smooth((g - .8) / .2) * .78; tiny.u.a.value.set(ax, ay, r * 2 * g, r * 2 * g); tiny.u.rot.value = -.16 + far * .3;
-    free.visible = shown(5); free.u.a.value.set(ax, ay, r * 1.2 * g, r * 1.2 * g / free.k);
   }
   function captions() {
     caps.forEach((c, i) => { const d = s - i, o = 1 - smooth((abs(d) - .2) / .12), on = o > .01; c.style.visibility = on ? 'visible' : 'hidden'; if (on) c.style.opacity = o; });
     stage.classList.toggle('night', s > 1.57 && s < 2.5);
     const g = third(1); if (g !== ingOn) { ingOn = g; ings.forEach((e, j) => e.classList.toggle('on', j === g)); }
-    const r = s < 2.75 ? -1 : third(3); if (r !== readOn) { readOn = r; $('reads').classList.toggle('act', r >= 0); reads.forEach((e, j) => e.classList.toggle('on', j === r)); }
   }
   const full0 = dpr, sharp = n => { dpr = n; Udpr.value = n; renderer.setPixelRatio(n); renderer.setSize(W, HL, false); }; let tune = 0, sum = 0, cnt = 0, was = 0, cost = 0;
   function frame() {
