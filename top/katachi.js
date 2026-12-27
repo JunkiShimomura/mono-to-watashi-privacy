@@ -171,7 +171,7 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
   const penta = (x, r, k = () => 1) => { x.beginPath(); for (let i = 0; i < 5; i++) { const q = r * k(i); x.lineTo(400 + sin(i * PI * .4) * q, 400 - cos(i * PI * .4) * q); } x.closePath(); };
   tag(draw(800, 800, x => { x.fillStyle = 'rgba(255,255,255,.07)'; penta(x, 380); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; for (const r of [1, .69, .38]) { x.lineWidth = r === 1 ? 5 : 3.4; penta(x, 380 * r); x.stroke(); } x.lineWidth = 2.6; x.strokeStyle = 'rgba(255,255,255,.34)'; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(400, 400); x.lineTo(400 + sin(i * PI * .4) * 380, 400 - cos(i * PI * .4) * 380); x.stroke(); } }), 0, T4, RR * 800 / 380, 0, RY, { z: .9 + 1.2 });
   tag(draw(800, 800, x => { const g = x.createLinearGradient(0, 40, 0, 620); g.addColorStop(0, 'rgba(255,255,255,.86)'); g.addColorStop(1, 'rgba(255,255,255,.5)'); penta(x, 380, i => reach(RAD[i][0]) / RR); x.fillStyle = g; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 9; x.stroke(); }), 0, T4, RR * 800 / 380, 0, RY, { z: 2.2, grp: 'rad' });
-  RAD.forEach(([, t], i) => { const [x, y] = ray(i, RR), im = line([t, W6, 64, WHITE]), h = 6.2, w = h * im.k / 2, at = [[0, y - 4.6], [x + 1 + w, y - 1.4], [x + 3 + w * .5, y + 5], [x - 3 - w * .5, y + 5], [x - 1 - w, y - 1.4]][i]; tag(im, 0, T4, h, ...at); });
+  RAD.forEach(([, t], i) => { const [x, y] = ray(i, RR), im = line([t, W6, 64, WHITE]), h = 5.6, w = h * im.k / 2, at = [[0, y - 4.6], [x + 1 + w, y - 1.4], [x + 3 + w * .5, y + 5], [x - 3 - w * .5, y + 5], [x - 1 - w, y - 1.4]][i]; tag(im, 0, T4, h, ...at); });
   tag(line(['うれしい', W6, 62, WHITE], ['5', W6, 88, WHITE, 18]), 8, T4, 8, 3.2); tag(line(['気をつけたい', W6, 62, WHITE], ['2', W6, 88, WHITE, 18]), 9, T4, 8, 3.6);
   // 記事: 再生の印と番号
   { const at = layers[3].items.length - TAIL - DECO; tag(PLAY, at + 2, [5, 6, 7], 8.4); for (let i = 0; i < 3; i++) tag(NUM[i], at + 3 + i * 3, [5, 6, 7], 5.6); }
@@ -189,8 +189,12 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
   let W = 1, H = 1, HL = 1, wide = false, box = [], stands = [], goals = [], icon = [], sheetTop = 0;
   const pic = query.has('pic'), SCENE = [0, 1, 1, 1, 2, 3, 3, 3, 4, 5];
   const frameOf = f => { const A = ART[f], b = box[SCENE[f]]; if (A.town) { const u = wide ? min(b.w / 100, (sheetTop - b.y) / 90) : min(W / 98, (sheetTop - b.y) / 84); return { u, x: wide ? b.x + b.w / 2 : W / 2, y: sheetTop - 41.6 * u, b }; } if (A.foot) { const u = min(b.w / 100, b.h / 96); return { u, x: b.x + b.w / 2, y: b.y + b.h - 16 * u, b }; } const u = min(b.w / A.w, b.h / A.h); return { u, x: b.x + b.w / 2, y: b.y + b.h / 2, b }; };
+  // iPhoneのSafariは、送るとアドレスバーが縮んで、画面の下の安全域が 0 から 34px ほどに変わる。説明の位置がそのたびに動くと絵と重なるので、
+  // バーが出ているときの値に決めておく。見出しや説明の位置がほかの理由で変わったときは、絵も並べ直す
+  const safe = document.createElement('i'); safe.className = 'safe'; document.body.append(safe); let sab = null, sig = '';
+  const inset = () => { root.classList.toggle('low', caps[0].clientHeight <= 600); const more = innerHeight - caps[0].clientHeight, v = more < 3 ? safe.offsetHeight : sab ?? max(0, safe.offsetHeight - more); if (v !== sab) { sab = v; stage.style.setProperty('--sab', v + 'px'); } };
   let size = force => {
-    const w = stage.clientWidth, h = caps[0].clientHeight, l = stage.clientHeight; if (!force && w === W && h === H && l === HL) return; W = w; H = h; HL = l; wide = (innerWidth >= 900 || W >= H * 1.25) && !pic;
+    const w = stage.clientWidth, h = caps[0].clientHeight, l = stage.clientHeight, at = caps.map(c => [...c.children].map(e => e.offsetTop + e.offsetHeight)).join(); if (!force && w === W && h === H && l === HL && at === sig) return false; sig = at; W = w; H = h; HL = l; wide = (innerWidth >= 900 || W >= H * 1.25) && !pic;
     renderer.setSize(W, HL, false); Ures.value.set(W, HL); const bar = dl.offsetHeight + 26;
     box = caps.map(c => { if (pic) return { x: 16, y: 16, w: W - 32, h: H - 32 }; if (wide) return { x: W * .48, y: H * .08, w: W * .46, h: H * .84 }; const a = c.querySelector('h1,h2'), b = c.querySelector('.txt'), y = a.offsetTop + a.offsetHeight + 14; return { x: 16, y, w: W - 32, h: max(120, (b ? b.offsetTop : H - bar) - y - 16) }; });
     sheetTop = pic ? H * .94 : wide ? H * .87 : box[4].y + box[4].h - 4;
@@ -209,8 +213,10 @@ C(34.5, -8.6, 7.4, WHITE, { a: 0, b: '#3bb283', ring: 1.4 }), R(34.5, -3.2, 15.4
       if (f < 4) return [x + 38 * u, y - 25 * u, 30 * u]; if (f < 8) return [side(42), y + 53 * u, 36 * u]; // 成分表・カードの角
       if (f === 8) return [x, y + 31 * u, 33 * u]; return [i.B[0] + i.B[2] * .35, y - 14.4 * u, min(i.A[2] * 2, (y - 15 * u - b.y) * .72)]; }); // 札の上に立つ
   };
-  const size0 = size; size = force => { size0(force); layers.forEach(l => { if (l) l.fresh = true; }); };
-  stage.prepend(canvas); size(true); new ResizeObserver(() => size()).observe(stage); document.fonts.ready.then(() => size(true));
+  const size0 = size; size = force => { if (size0(force) !== false) layers.forEach(l => { if (l) l.fresh = true; }); };
+  stage.prepend(canvas); inset(); size(true); document.fonts.ready.then(() => size(true));
+  let wait = 0; const again = () => { clearTimeout(wait); wait = setTimeout(() => { inset(); size(); }, 200); }, eye = new ResizeObserver(again);
+  new ResizeObserver(() => size()).observe(stage); eye.observe(safe); caps.forEach(c => [...c.children].forEach(e => eye.observe(e))); addEventListener('resize', again);
 
   // ---------- スクロール ----------
   const D = [.3, 1.5, .8, 1.25, .9, .4], M = .8, TOTAL = D.reduce((a, b) => a + b) + M * 5;
